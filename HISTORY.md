@@ -7,6 +7,21 @@ and state the scope of the checks performed.
 
 ## 2026-12-02
 
+### Require the CI gate on `main`
+
+Created the repository ruleset `main requires CI gate` (id 28544796, active) on `refs/heads/main`, the same rules as the one in `crt-cli`: no deletion, no force push (`non_fast_forward`) and the required status check `CI gate` from GitHub Actions (`integration_id` 15368, not strict). Repository admins bypass it always, as in `crt-cli`, so the owner can still push directly. It does not require pull requests or reviews.
+Checked by reading the ruleset back through the API; a failing change was **not** pushed to prove the block. The check name is the job name in `ci.yml`: renaming that job would leave the ruleset waiting for a check that never reports.
+
+### Close V4-02
+
+V4-02 is complete for its stated scope. The exact candidate (`crt-vscode-0.5.0.vsix`, 18,037 bytes, SHA-256 `5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`) was installed in a clean VS Code profile and the supported workflow replayed on macOS/arm64 ([record](#verify-the-installed-050-vsix-on-macosarm64-v4-02)),
+Linux/x86_64 (recorded in the [CLI ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#linuxx86_64-installed-vsix-050-candidate-2026-12-02)) and Windows/x64 ([record](#verify-the-installed-050-vsix-on-windowsx64-v4-02)), each with the explicit CLI path and no
+SDK acquisition on open. Typecheck, the three protocol tests and packaging run in hosted CI on `ubuntu-26.04`, `macos-15` and `windows-2022` ([run on the pull request](https://github.com/webos21/crt-vscode/actions/runs/46822548790), then on `main` after the merge `dd98f8d`:
+[run 46824917619](https://github.com/webos21/crt-vscode/actions/runs/46824917619)), and the CI archives have the candidate's payload.
+
+**What the item does not settle.** "Use that same verified artifact for publication" is a rule for the publication step (R05-06), which is not done: the artifact to publish is the owner's candidate file above, not a CI or local rebuild (archive bytes differ per host and per run). The gate became a required check of `main` afterwards (see the next entry); the Marketplace and
+Open VSX are untouched, and the editor never downloaded an SDK in these replays. Linux/aarch64, Windows/arm64, Cursor, VSCodium and debugging are not editor hosts of this record. STATUS is not updated.
+
 ### Add the hosted CI gate and run it (V4-02)
 
 Added `.github/workflows/ci.yml`, `scripts/check-vsix.cjs` and `.gitattributes`, and extended `.vscodeignore` (`.github/**`, `scripts/**`, `.gitattributes`) so none of them is packaged. The workflow runs on `ubuntu-26.04`, `macos-15` and `windows-2022` with Node 24.22.3 and pinned action revisions: `npm ci --ignore-scripts`,
@@ -24,7 +39,7 @@ The checker reads the zip itself and fails closed: the archive must hold exactly
 (a workflow error, not an extension one). The digest is now computed with Node, and the [second run](https://github.com/webos21/crt-vscode/actions/runs/46822548790) passes on `ubuntu-26.04`, `macos-15` and `windows-2022` and in the `CI gate` job (Node v24.22.3, npm 11.19.1, `i/lf` checkout on every host).
 Each host's VSIX is 17,967 bytes with a different archive digest (`54c31013...6869` Linux, `d398674c...b88d` macOS, `273452a5...84b8` Windows), yet all three have the same 11 payload hashes as the macOS candidate (`5eeaeab4...1fea`), which confirms that the archive bytes vary by host and that the candidate file, not a CI rebuild, is what to publish.
 
-**Not done.** The pull request is not merged, so the gate is not yet the check of `main`; no ruleset requires it; the release workflow is separate. `actionlint` was not available on this host (the workflow ran on GitHub).
+**Not done at that point.** The pull request was not merged, no ruleset required the gate (both done in the next entries), and the release workflow is separate. `actionlint` was not available on this host (the workflow ran on GitHub).
 
 ### Verify the installed 0.5.0 VSIX on Windows/x64 (V4-02)
 
