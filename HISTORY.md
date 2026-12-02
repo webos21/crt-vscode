@@ -7,6 +7,37 @@ and state the scope of the checks performed.
 
 ## 2026-12-02
 
+### Add the hosted CI gate and run it (V4-02)
+
+Added `.github/workflows/ci.yml`, `scripts/check-vsix.cjs` and `.gitattributes`, and extended `.vscodeignore` (`.github/**`, `scripts/**`, `.gitattributes`) so none of them is packaged. The workflow runs on `ubuntu-26.04`, `macos-15` and `windows-2022` with Node 24.22.3 and pinned action revisions: `npm ci --ignore-scripts`,
+`npm run typecheck`, the protocol tests (exactly three must run and pass), `npm run package` with the pinned vsce, `scripts/check-vsix.cjs` and the archive digest, then a `CI gate` job that requires every host. The VSIX is a 7-day CI artifact, never a release asset.
+
+The checker reads the zip itself and fails closed: the archive must hold exactly the 11 expected entries, `package.json`, `LICENSE.txt` and every compiled script must equal the working tree byte for byte, the readme must start from the README title (vsce rewrites its relative links), the manifest must carry the package name, publisher and version, and no source map, source or test file may be present.
+
+**Replayed locally, not hosted.** On Windows 11 x64 with Node 24.22.3 (the zip matches `SHASUMS256.txt`) and npm 11.19.1, each workflow step was run from a fresh clone of a repository holding these files (a clone is what the hosted job gets): 120 packages installed with scripts ignored, typecheck, 3 of 3 protocol tests, packaging (11 files, 17,967 bytes, SHA-256 `88147677...f9ef`) and the checker pass. Its 11 payload entries have the same hashes as the macOS candidate
+(`5eeaeab4...1fea`); the archive bytes differ, as already recorded, so the candidate stays the artifact to publish. Three negative archives (an extra source file, a changed script, a missing script) are refused.
+
+**Found by that replay.** (1) The index holds LF, but on Windows with `core.autocrlf=true` a checkout or `git archive` produces CRLF, and the VSIX then carries a different `LICENSE.txt`, `package.json` and readme (18,018 bytes, different payload hashes): `.gitattributes` now fixes `eol=lf`. (2) The workflow's own test log, written into the workspace, was packaged as an extra entry; it is written to `RUNNER_TEMP` and the checker would have refused it.
+(3) `extension/readme.md` is not equal to `README.md` after packaging, so it is checked for its title rather than byte for byte.
+
+**Hosted run.** The workflow is on branch `ci/hosted-gate-v4-02` (pull request, not yet merged). Its [first run](https://github.com/webos21/crt-vscode/actions/runs/46822348762) passed typecheck, the three tests, packaging and the archive check on all three hosts and failed only at the last step on `windows-2022`: Git Bash there has no `shasum`
+(a workflow error, not an extension one). The digest is now computed with Node, and the [second run](https://github.com/webos21/crt-vscode/actions/runs/46822548790) passes on `ubuntu-26.04`, `macos-15` and `windows-2022` and in the `CI gate` job (Node v24.22.3, npm 11.19.1, `i/lf` checkout on every host).
+Each host's VSIX is 17,967 bytes with a different archive digest (`54c31013...6869` Linux, `d398674c...b88d` macOS, `273452a5...84b8` Windows), yet all three have the same 11 payload hashes as the macOS candidate (`5eeaeab4...1fea`), which confirms that the archive bytes vary by host and that the candidate file, not a CI rebuild, is what to publish.
+
+**Not done.** The pull request is not merged, so the gate is not yet the check of `main`; no ruleset requires it; the release workflow is separate. `actionlint` was not available on this host (the workflow ran on GitHub).
+
+### Verify the installed 0.5.0 VSIX on Windows/x64 (V4-02)
+
+The same candidate file (18,037 bytes, SHA-256 `5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`, supplied by the owner) was installed with VS Code's install CLI into an empty private profile (user data, extensions and HOME with a space and Hangul) on Windows 11 Pro 10.0.26100 x64, VS Code 1.147.0, the LLVM clangd extension 0.6.0, clangd and clang 22.1.8 and Windows SDK
+`10.0.28000.0`. The window loads the extension from the installed directory (no development path for it; only the harness observer is one), and every `extension/*` file of the archive is in the installed directory with equal bytes, apart from the `__metadata` object the installer adds to `package.json`.
+
+The CLI is the published `v0.5.0+windows.x64` executable (`319c50d9...9414`) behind a recording wrapper; the SDK is the published signed `v0.5.0` Windows Dev SDK, installed by the driver outside the editor after the Restricted Mode stage (`sdk install --publisher-key --signature`, `signature_verified`). **52 recorded checks pass.** Restricted Mode with an empty store runs no CLI;
+all seven commands are blocked; the workspace `crt.cliPath` is ignored; trust is granted, revoked and re-granted with the editor's buttons, and granting runs nothing; Build asks first and canceling (command, `tasks.json`, folder-open) runs no build. With the SDK installed, C and C++ pass Doctor, cold Build, Test, Run and warm reuse (3 reused, same lock);
+errors and a real warning reach Problems and clear; the exported compilation database equals the executed compile commands; clangd resolves, completes and reports the compiler's error position; with clangd disabled the export offers Find clangd; no `sdk` or `fetch` command was dispatched. The window's input trace holds exactly the driver's 18 clicks. Details and the ledger row:
+[CLI compatibility ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#windowsx64-installed-vsix-050-candidate-2026-12-02).
+
+Two assertions were wrong and are retained as superseded: the clangd extension does not load in Restricted Mode (it is installed and loads after trust), and the Find clangd offer can only be seen with that extension disabled. **Limits:** the first-build SDK download inside the editor, Windows/arm64, Cursor, VSCodium and debugging were not exercised; the hosted CI gate is open (above); the driver is a test-host tool under `C:\Users\Lee\s16\`, outside the repository.
+
 ### Verify the installed 0.5.0 VSIX on macOS/arm64 (V4-02)
 
 Fresh export of `6531d29`, Node 26.14.0, npm 11.21.3 and pinned
