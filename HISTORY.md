@@ -11,6 +11,21 @@ This file keeps the current month's detailed entries.
 
 ## 2026-12-02
 
+### Skip the extension build matrix for documentation-only CI
+
+CI classifies the pull-request or push diff before starting the Linux, macOS
+and Windows extension jobs. Markdown and `docs/`-only changes skip those
+jobs. Code, tests, build inputs, manual dispatches and unclassifiable changes
+run the full matrix. The required `CI gate` keeps its name and rejects a
+failed classification or an unexpected matrix result. Only newer runs of the
+same pull request can cancel older ones; main pushes keep independent checks.
+
+Local checks executed the workflow's shell steps over 11 Git change cases and
+48 gate-result combinations. Typecheck, all three protocol tests, packaging
+and the 11-entry VSIX check passed on macOS. No hosted workflow or release
+was run for this change. A README edit can change packaged bytes: verify it
+with a manual full run or local packaging before a new release.
+
 ### Publish the 0.5.0 VSIX (R05-06)
 
 The owner's candidate `crt-vscode-0.5.0.vsix` (18,037 bytes, SHA-256 `5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`) was staged as a draft release `v0.5.0` targeting `6531d29` with `SHA256SUMS` and release notes. Before publication the owner attached detached signatures for both files, and

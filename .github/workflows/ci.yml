@@ -3,23 +3,78 @@ name: CI
 # The extension's hosted gate (V4-02): typecheck, the CLI protocol tests and VSIX packaging on the three editor hosts. A green run is a build and
 # packaging check only. It is not an editor, workspace or release acceptance: the installed-VSIX replays on native hosts are separate records, and the
 # release publishes the one verified candidate file, never a rebuild (two packagings have equal entries but different archive bytes).
+#
+# Skip the matrix, not the workflow, for documentation-only changes so the required CI gate still reports a result.
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # An unrelated docs-only push must not cancel a code check on main.
+  group: ci-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+    steps:
+      - name: Check out the history needed to classify the change
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Classify the change
+        id: classify
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request) base=$PR_BASE; head=$PR_HEAD; separator=... ;;
+            push) base=$PUSH_BEFORE; head=$PUSH_HEAD; separator=.. ;;
+            *) base=; head=; separator= ;;
+          esac
+
+          # Require a nonempty, known diff before skipping. A move from code into docs still changes code.
+          code=true
+          paths=$(mktemp)
+          trap 'rm -f "$paths"' EXIT
+          if [[ "$base" =~ ^[0-9a-f]{40}$ && "$head" =~ ^[0-9a-f]{40}$ ]] &&
+             git diff --no-renames --name-only -z "$base$separator$head" -- > "$paths" &&
+             [[ -s "$paths" ]]; then
+            code=false
+            while IFS= read -r -d '' file; do
+              printf 'changed: %q\n' "$file"
+              case "$file" in
+                *.md|docs/*) ;;
+                *) code=true ;;
+              esac
+            done < "$paths"
+          fi
+          echo "event=$EVENT code=$code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
   extension:
     name: extension (${{ matrix.host }})
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     strategy:
@@ -89,13 +144,22 @@ jobs:
   gate:
     name: CI gate
     if: always()
-    needs: [extension]
+    needs: [changes, extension]
     runs-on: ubuntu-26.04
+    timeout-minutes: 5
     steps:
-      - name: Require every host
+      - name: Require a successful classification and the expected matrix result
         shell: bash
         env:
-          RESULT: ${{ needs.extension.result }}
+          CHANGES: ${{ needs.changes.result }}
+          EXTENSION: ${{ needs.extension.result }}
+          CODE: ${{ needs.changes.outputs.code }}
         run: |
-          echo "extension: $RESULT"
-          [ "$RESULT" = success ]
+          set -euo pipefail
+          echo "changes=$CHANGES extension=$EXTENSION code=$CODE"
+          [ "$CHANGES" = success ] || { echo "change classification did not succeed"; exit 1; }
+          case "$CODE" in
+            true) [ "$EXTENSION" = success ] || { echo "full matrix was required, got '$EXTENSION'"; exit 1; } ;;
+            false) [ "$EXTENSION" = skipped ] || { echo "documentation-only matrix should be skipped, got '$EXTENSION'"; exit 1; } ;;
+            *) echo "invalid change classification: '$CODE'"; exit 1 ;;
+          esac

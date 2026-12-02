@@ -53,8 +53,13 @@ repository is the fastest path to an integrated CRT development experience for e
 - `src/tasks.ts`: `TaskProvider` (`crt` task type: build/test/run/doctor).
 - `package.json`: contributes (commands, taskDefinitions, configuration). Keep docs in sync with it.
 
-Build/verify: `npm ci`, `npm run typecheck`, `npm test`. `.github/workflows/ci.yml` runs them with `npm run package` and
-`scripts/check-vsix.cjs` on Linux, macOS and Windows; keep the checkout LF (`.gitattributes`) so the packaged payload does not depend on the host. Debug with the "Run Extension"
+Build/verify: `npm ci`, `npm run typecheck`, `npm test`. Hosted CI adds
+`npm run package` and `scripts/check-vsix.cjs` on Linux, macOS and Windows
+for code, test, build or configuration changes. Changes limited to Markdown
+and `docs/` skip the host matrix, but the required `CI gate` still runs. Use a
+manual CI dispatch or local packaging to check README payload edits before a
+new release. Keep the checkout LF (`.gitattributes`) so packaged text does
+not depend on the host. Debug with the "Run Extension"
 launch configuration in `.vscode/launch.json`. The automated tests check the CLI JSON protocol;
 the Extension Development Host exercises the real editor workflow separately.
 
