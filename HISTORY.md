@@ -7,7 +7,7 @@ and state the scope of the checks performed.
 
 ## 2026-12-02
 
-### Prepare the hosted CI gate (V4-02)
+### Add the hosted CI gate and run it (V4-02)
 
 Added `.github/workflows/ci.yml`, `scripts/check-vsix.cjs` and `.gitattributes`, and extended `.vscodeignore` (`.github/**`, `scripts/**`, `.gitattributes`) so none of them is packaged. The workflow runs on `ubuntu-26.04`, `macos-15` and `windows-2022` with Node 24.22.3 and pinned action revisions: `npm ci --ignore-scripts`,
 `npm run typecheck`, the protocol tests (exactly three must run and pass), `npm run package` with the pinned vsce, `scripts/check-vsix.cjs` and the archive digest, then a `CI gate` job that requires every host. The VSIX is a 7-day CI artifact, never a release asset.
@@ -20,7 +20,11 @@ The checker reads the zip itself and fails closed: the archive must hold exactly
 **Found by that replay.** (1) The index holds LF, but on Windows with `core.autocrlf=true` a checkout or `git archive` produces CRLF, and the VSIX then carries a different `LICENSE.txt`, `package.json` and readme (18,018 bytes, different payload hashes): `.gitattributes` now fixes `eol=lf`. (2) The workflow's own test log, written into the workspace, was packaged as an extra entry; it is written to `RUNNER_TEMP` and the checker would have refused it.
 (3) `extension/readme.md` is not equal to `README.md` after packaging, so it is checked for its title rather than byte for byte.
 
-**Not done.** The workflow has **not run on GitHub**: it is uncommitted, because committing and pushing wait for the owner. The hosted gate, a required-check ruleset and the release workflow remain open. `actionlint` was not available on this host.
+**Hosted run.** The workflow is on branch `ci/hosted-gate-v4-02` (pull request, not yet merged). Its [first run](https://github.com/webos21/crt-vscode/actions/runs/46822348762) passed typecheck, the three tests, packaging and the archive check on all three hosts and failed only at the last step on `windows-2022`: Git Bash there has no `shasum`
+(a workflow error, not an extension one). The digest is now computed with Node, and the [second run](https://github.com/webos21/crt-vscode/actions/runs/46822548790) passes on `ubuntu-26.04`, `macos-15` and `windows-2022` and in the `CI gate` job (Node v24.22.3, npm 11.19.1, `i/lf` checkout on every host).
+Each host's VSIX is 17,967 bytes with a different archive digest (`54c31013...6869` Linux, `d398674c...b88d` macOS, `273452a5...84b8` Windows), yet all three have the same 11 payload hashes as the macOS candidate (`5eeaeab4...1fea`), which confirms that the archive bytes vary by host and that the candidate file, not a CI rebuild, is what to publish.
+
+**Not done.** The pull request is not merged, so the gate is not yet the check of `main`; no ruleset requires it; the release workflow is separate. `actionlint` was not available on this host (the workflow ran on GitHub).
 
 ### Verify the installed 0.5.0 VSIX on Windows/x64 (V4-02)
 

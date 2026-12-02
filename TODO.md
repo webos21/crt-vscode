@@ -84,8 +84,8 @@ and
   - [x] Use the same candidate for the Windows/x64 clean-profile check (52 checks;
     [record](HISTORY.md#verify-the-installed-050-vsix-on-windowsx64-v4-02)). The Linux/x86_64 check is recorded in the
     [CLI ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#linuxx86_64-installed-vsix-050-candidate-2026-12-02).
-  - [ ] Record the hosted CI packaging and test gate. The workflow, `scripts/check-vsix.cjs` and `.gitattributes` are written and their steps replay on Windows/x64
-    ([record](HISTORY.md#prepare-the-hosted-ci-gate-v4-02)); a hosted run needs them committed and pushed, which waits for the owner.
+  - [x] Run typecheck, protocol tests and packaging in hosted CI on Linux, macOS and Windows: the workflow passes on the pull request branch `ci/hosted-gate-v4-02`
+    ([record](HISTORY.md#add-the-hosted-ci-gate-and-run-it-v4-02)). It becomes the gate of `main` when the pull request is merged; the parent item stays open until then.
   Linux/aarch64 is not one of these editor hosts: on that machine only the typecheck and the three protocol tests were run (Node 24.22.3), with no VS Code, clangd
   or VSIX replay ([record](https://github.com/webos21/crt/blob/main/docs/acceptance/release_qualification.md#linuxaarch64-dev-sdk-050-rc1-2026-11-26)); do not advertise it.
 - [ ] **V4-03** (R05-05) Prepare the icon, extension metadata and CHANGELOG.
