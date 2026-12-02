@@ -90,7 +90,7 @@ and
   or VSIX replay ([record](https://github.com/webos21/crt/blob/main/docs/acceptance/release_qualification.md#linuxaarch64-dev-sdk-050-rc1-2026-11-26)); do not advertise it.
 - [ ] **V4-03** (R05-05) Prepare the icon, extension metadata and CHANGELOG.
   State Editor API 1 and SDK requirements and list the verified editor hosts.
-- [ ] **R05-06** Record VSIX identity, digest and the exercised editor
+- [x] **R05-06** Record VSIX identity, digest and the exercised editor
   combinations in the
   [CLI compatibility ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#adoption-and-exercised-combinations).
   Publish the approved VSIX through GitHub Releases after the corresponding

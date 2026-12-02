@@ -7,6 +7,16 @@ and state the scope of the checks performed.
 
 ## 2026-12-02
 
+### Publish the 0.5.0 VSIX (R05-06)
+
+The owner's candidate `crt-vscode-0.5.0.vsix` (18,037 bytes, SHA-256 `5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`) was staged as a draft release `v0.5.0` targeting `6531d29` with `SHA256SUMS` and release notes. Before publication the owner attached detached signatures for both files, and
+`tools/publisher_signature.py` of `crt-cli` verified them against the pinned publisher key (SPKI `59218576...3fa2`): each verifies over its own file and is refused for the other, and a one-bit-changed copy is refused. The draft assets were byte-identical to the staged files.
+
+The release was then published (not a prerelease; tag `v0.5.0` resolves to `6531d29`) with the four assets `crt-vscode-0.5.0.vsix`, `crt-vscode-0.5.0.vsix.sig`, `SHA256SUMS` and `SHA256SUMS.sig`. A fresh download of the public assets passes `sha256sum -c`, both signatures verify, the file equals the candidate, and VS Code's install CLI installs it into an empty profile.
+The ledger section [VSIX 0.5.0 identity and the verified editor hosts](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#vsix-050-identity-and-the-verified-editor-hosts-2026-12-02) records the identity and the three replayed hosts; the README and the notes advertise only those, and say that the file is architecture-independent.
+
+**Limits.** No Marketplace or Open VSX listing; the signature is checked with the `crt-cli` Python verifier, not with an editor. V4-03 (icon, metadata, CHANGELOG) is open and would change the package, so it needs a new candidate and a new replay. STATUS is not updated.
+
 ### Require the CI gate on `main`
 
 Created the repository ruleset `main requires CI gate` (id 28544796, active) on `refs/heads/main`, the same rules as the one in `crt-cli`: no deletion, no force push (`non_fast_forward`) and the required status check `CI gate` from GitHub Actions (`integration_id` 15368, not strict). Repository admins bypass it always, as in `crt-cli`, so the owner can still push directly. It does not require pull requests or reviews.

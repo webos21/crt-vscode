@@ -5,9 +5,12 @@ from VS Code. The CRT SDK supplies runtime and compiler policy. The extension
 delegates builds, SDK selection and project state to `crt-cli`.
 [CRT](https://github.com/webos21/crt) · [CRT-CLI](https://github.com/webos21/crt-cli).
 
-**Status: 0.5.0 release candidate, not yet published.** `npm run package`
-builds the VSIX. Editor integration and distribution gates are tracked in
-[TODO](TODO.md). See [STATUS](STATUS.md) for recorded verification.
+**Status: 0.5.0 is published on [GitHub Releases](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0)** as `crt-vscode-0.5.0.vsix`, with detached
+signatures for it and for `SHA256SUMS` (verify them with the [pinned publisher key](https://github.com/webos21/crt/blob/main/docs/security/publisher_signing.md)
+before installing). It is not on the Marketplace or Open VSX. The file is architecture-independent. It was replayed in a clean profile on **macOS/arm64, Linux/x86_64 and
+Windows/x64** only; other hosts, Cursor, VSCodium and debugging were not verified ([ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#vsix-050-identity-and-the-verified-editor-hosts-2026-12-02)).
+`npm run package` builds a VSIX from source, but the published file is the artifact to install: a rebuild has the same files and different archive bytes.
+Editor integration and distribution gates are tracked in [TODO](TODO.md). See [STATUS](STATUS.md) for recorded verification.
 Completed changes are recorded in [HISTORY](HISTORY.md).
 
 ## Works Today
