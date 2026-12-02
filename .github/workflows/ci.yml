@@ -72,7 +72,8 @@ jobs:
       - name: Record the archive digest
         shell: bash
         run: |
-          shasum -a 256 crt-vscode-0.5.0.vsix | tee vsix.sha256
+          # Node computes it: the Windows runner's Git Bash has no shasum, and sha256sum is not on macOS.
+          node -e "const c = require('crypto'), f = require('fs'); console.log(c.createHash('sha256').update(f.readFileSync(process.argv[1])).digest('hex') + '  ' + process.argv[1])" crt-vscode-0.5.0.vsix | tee vsix.sha256
           ls -l crt-vscode-0.5.0.vsix
 
       - name: Keep the archive as a CI artifact (not a release asset)
