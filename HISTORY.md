@@ -5,6 +5,52 @@ and planned queue. [STATUS](STATUS.md) summarizes the evidence at its review
 baseline. Entries link to the source revision and relevant acceptance evidence
 and state the scope of the checks performed.
 
+## 2026-12-02
+
+### Verify the installed 0.5.0 VSIX on macOS/arm64 (V4-02)
+
+Fresh export of `6531d29`, Node 26.14.0, npm 11.21.3 and pinned
+`@vscode/vsce` 4.1.1. Typecheck, the 3 protocol tests and packaging pass.
+The retained `crt-vscode-0.5.0.vsix` has 18,037 bytes and SHA-256
+`5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`.
+The test starts from a private HOME, user-data directory and extension
+directory. VS Code's install CLI installs that file before the editor opens.
+The observer confirms the active extension loads from the installed
+`webos21.crt-vscode-0.5.0` directory. Its nine packaged payloads match the
+archive after accounting for the installer's `__metadata` object in
+`package.json`. The initial byte comparison included that object and is
+retained as a superseded fixture assertion.
+
+Native macOS 27.2.1 (26B131), VS Code 1.148.0, clangd extension 0.6.0
+and Apple clang and clangd 21.0.0 (`clang-2100.4.1.1`), Xcode 27.2.
+The explicit `crt.cliPath` points to a recording shim that invokes the
+unmodified published CLI. Its executable digest is
+`4d1164143b146656fdf74061fbeef3298ec78aba31b158a478ad850b902e1f2c`.
+The driver installs the exact public SDK from its signed archive outside
+the editor workflow. SDK content digest is
+`5c46d25618332ebba83af9db462148d28586320c76552330a3d7e990f7e614ef`.
+[CLI compatibility ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#cli-050-release-artifacts-with-the-public-dev-sdk-050-on-five-hosts-2026-12-02).
+
+The physical editor replay passes 43 recorded checks. Opening the initial
+Restricted Mode workspace with an empty private SDK store starts no CLI.
+All seven extension commands refuse Restricted Mode. Granting trust starts
+no CLI, and canceling the Build dialog starts no build. Cold and warm C/C++
+Build, Test, Run and Doctor pass. Warm builds reuse three steps and preserve
+their locks. The C++ compilation database equals the build and test compiler
+argv after removing dependency-file options. clangd resolves project and CRT
+SDK headers, completes vector methods and matches a compiler error that
+clears after the source is restored. Apple clangd accepts all three C sources.
+The editor does not dispatch SDK acquisition or installation. The consent
+and trust clicks and task exits are retained. clangd has `--log=verbose` with
+`--query-driver` unset.
+
+This is the macOS installed-candidate row. Keep the same VSIX digest for the
+remaining native hosts. Hosted extension CI, Linux/x86_64, Windows/x64 and
+publication remain open. The candidate and logs are retained in the CLI
+workspace's `out/acceptance-050-macos-20261202/`. The accepted checks receipt
+SHA-256 is
+`37c4496a14a501395a89b976f57877f59a1151f40355f9f2403efea070d8e698`.
+
 ## 2026-11-26
 
 ### Package the 0.5.0 VSIX (V4-01)

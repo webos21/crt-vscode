@@ -78,6 +78,11 @@ and
   macOS/arm64 and Windows/x64. Replay the supported workflow, including the
   explicit CLI path and the no-acquisition-on-open behavior. Use that same
   verified artifact for publication.
+  - [x] Install and exercise the exact VSIX candidate in a clean macOS/arm64
+    profile with the publicly released CLI and SDK.
+    [Native replay and digest](HISTORY.md#verify-the-installed-050-vsix-on-macosarm64-v4-02).
+  - [ ] Use the same candidate for the Linux/x86_64 and Windows/x64
+    clean-profile checks, and record the CI packaging and test gate.
   Linux/aarch64 is not one of these editor hosts: on that machine only the typecheck and the three protocol tests were run (Node 24.22.3), with no VS Code, clangd
   or VSIX replay ([record](https://github.com/webos21/crt/blob/main/docs/acceptance/release_qualification.md#linuxaarch64-dev-sdk-050-rc1-2026-11-26)); do not advertise it.
 - [ ] **V4-03** (R05-05) Prepare the icon, extension metadata and CHANGELOG.
