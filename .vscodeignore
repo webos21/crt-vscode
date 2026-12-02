@@ -9,3 +9,6 @@ HISTORY.md
 STATUS.md
 TODO.md
 .gitignore
+.github/**
+scripts/**
+.gitattributes

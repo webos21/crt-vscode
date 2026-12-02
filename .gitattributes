@@ -1,0 +1,4 @@
+# Text files are LF in every checkout. The VSIX packages LICENSE, README.md, package.json and the compiled scripts byte for byte, so a CRLF checkout
+# (Windows with core.autocrlf=true) would produce an archive whose payload differs from the one built on Linux or macOS.
+* text=auto eol=lf
+*.vsix binary

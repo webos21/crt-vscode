@@ -1,0 +1,100 @@
+name: CI
+
+# The extension's hosted gate (V4-02): typecheck, the CLI protocol tests and VSIX packaging on the three editor hosts. A green run is a build and
+# packaging check only. It is not an editor, workspace or release acceptance: the installed-VSIX replays on native hosts are separate records, and the
+# release publishes the one verified candidate file, never a rebuild (two packagings have equal entries but different archive bytes).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension:
+    name: extension (${{ matrix.host }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: linux-x64, runner: ubuntu-26.04 }
+          - { host: macos-arm64, runner: macos-15 }
+          - { host: win-x64, runner: windows-2022 }
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.22.3'
+
+      - name: Record the toolchain
+        shell: bash
+        run: |
+          node --version
+          npm --version
+          git ls-files --eol package.json LICENSE README.md
+
+      - name: Install the pinned dependencies without running their scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Protocol tests (exactly three must run and pass)
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/test.log"
+          grep -E '^ℹ tests 3$' "$RUNNER_TEMP/test.log"
+          grep -E '^ℹ pass 3$' "$RUNNER_TEMP/test.log"
+          grep -E '^ℹ fail 0$' "$RUNNER_TEMP/test.log"
+
+      - name: Package the VSIX with the pinned vsce
+        run: npm run package
+
+      - name: Check the archive against the working tree
+        shell: bash
+        run: node scripts/check-vsix.cjs crt-vscode-0.5.0.vsix
+
+      - name: Record the archive digest
+        shell: bash
+        run: |
+          shasum -a 256 crt-vscode-0.5.0.vsix | tee vsix.sha256
+          ls -l crt-vscode-0.5.0.vsix
+
+      - name: Keep the archive as a CI artifact (not a release asset)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vsix-${{ matrix.host }}
+          path: |
+            crt-vscode-0.5.0.vsix
+            vsix.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  gate:
+    name: CI gate
+    if: always()
+    needs: [extension]
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Require every host
+        shell: bash
+        env:
+          RESULT: ${{ needs.extension.result }}
+        run: |
+          echo "extension: $RESULT"
+          [ "$RESULT" = success ]
