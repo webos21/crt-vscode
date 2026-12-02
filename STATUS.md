@@ -1,45 +1,55 @@
 # Project Status
 
-Reviewed on **2026-11-24** at extension `e418379`, with CLI `af849da`
-and CRT `88b172c` as reference checkouts. This is a documentation review,
-not a new editor or native test run.
+Reviewed on **2026-12-02** at extension `fd9eb30`, with CRT-CLI `f5e466c`
+and CRT `9ab11eda` as reference checkouts. This reviews existing evidence,
+not a new editor or native run.
 [Work queue](TODO.md) · [Completed work](HISTORY.md).
 
-## This Repository
+## Released: CRT for VS Code 0.5.0
 
-| Item | Evidence and scope |
-| --- | --- |
-| Scaffold | Private package version `0.0.1`, TypeScript and a **Run Extension** launch configuration. Typecheck and compile passed on 2026-11-20 and again in the [physical Windows/x64 prerequisite replay](HISTORY.md#replay-the-synchronized-pal-prerequisites-on-physical-windowsx64). |
-| Commands and tasks | Source registers Build/Test/Run/Doctor and the `crt` task provider. The status bar opens project Doctor. Real CLI execution in the Extension Development Host remains unverified. |
-| CLI selection and trust | The source honors `crt.cliPath` and falls back to `crt-cli` on PATH. Command handlers and task discovery check Workspace Trust. Manually resolved tasks, trust changes and explicit SDK-acquisition consent are V1 acceptance cases. |
-| JSON and export | The export command uses a provisional help-text check. The parser currently reads the last stdout line. Strict validation of the final result and exit handling are open. Export and clangd refresh await the CLI contract. |
-| Tests and distribution | No automated extension suite or verified VSIX is recorded. The manifest has a package script. Packaging, clean install and release remain V4 work. |
+The regular [GitHub release `v0.5.0`](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0)
+was published on 2026-12-02 from `6531d29`. The single architecture-independent
+`crt-vscode-0.5.0.vsix` is 18,037 bytes, with SHA-256
+`5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`.
+The downloaded VSIX and `SHA256SUMS` matched the staged files, their detached
+publisher signatures verified, and VS Code installed the exact file into an
+empty profile. The downloaded archive is the verified candidate, not a
+repackaging of it.
+[Publication record](HISTORY.md#publish-the-050-vsix-r05-06).
 
-## CLI Dependencies (from `crt-cli`)
+## Verified Editor Hosts
 
-- The CLI implements `new`, `configure`, `build`, `test`, `run`, scoped
-  `doctor`, SDK commands and the bounded D3 zlib port workflow. Global
-  `--json`, including `build --json`, emits one final
-  `crt-cli.bootstrap-result` object, format 1.
-  [Implemented contract](https://github.com/webos21/crt-cli/blob/main/docs/reference/bootstrap_contract.md#commands-and-results).
-- `export compile-commands`, `project info --json` and structured capability
-  discovery remain proposed. The CLI's D6 queue owns the separate progress
-  event protocol. V0 tracks the extension's requirements and fixture adoption.
-  [V0](TODO.md#v0---crt-cli-contract-owned-by-crt-cli-requirements-only-here).
-- The five recorded CLI Preview host pairs supply candidate CLI/SDK inputs.
-  Editor verification records its own CLI, SDK, clangd and editor identities.
-  [CLI Preview evidence](https://github.com/webos21/crt-cli/blob/main/docs/acceptance/preview_acceptance.md).
-- CRT closed the focused PAL queue. The PAL-04 packages and native shared
-  consumer examples are producer evidence, not editor, clangd or debugger
-  verification. They do not change the extension's candidate inputs.
-  [Producer package replay](https://github.com/webos21/crt/blob/88b172cf153a8b786fc98a8e17872ebce8b0efa2/docs/acceptance/crtui_acceptance.md#windowsarm64-packaging-and-closure-replay-2026-11-24).
+The same installed VSIX was exercised with the released native CRT-CLI 0.5.0
+and signed Dev SDK 0.5.0 (Editor API 1, SDK `dev` at `02-cxx`).
 
-## Limits
+| Editor host | VS Code | clangd | Recorded checks |
+| --- | --- | --- | --- |
+| Linux/x86_64 | 1.148.0 | 21.1.8 | 40 |
+| macOS/arm64 | 1.148.0 | Apple 21.0.0 | 43 |
+| Windows/x64 | 1.147.0 | 22.1.8 | 52 |
 
-V1 first verifies CLI selection, Workspace Trust, Build/Test/Run/Doctor and
-clangd diagnostics in a Linux/x86_64 Extension Development Host. macOS and
-Windows end-to-end replay follows. Windows debugging requires a separate
-native debugger session covering CRT DWARF exceptions, emulated TLS and the
-packaged runtime. V2 project UX, V3 debugging and V4 distribution remain
-in the planned queue.
-[Extension MVP](TODO.md#v1---extension-mvp) · [Planned work](TODO.md#planned).
+The [compatibility ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#vsix-050-identity-and-the-verified-editor-hosts-2026-12-02)
+owns the exact VSIX, CLI, SDK, OS and tool identities. The installed replays
+cover the explicit CLI path, Workspace Trust, build approval, no SDK
+acquisition on open, Build/Test/Run/Doctor, the compilation database and
+clangd integration. Editor API 1 uses the CLI's versioned capabilities,
+project information and compilation-database export rather than inferring
+the build configuration.
+[Editor API contract](https://github.com/webos21/crt-cli/blob/main/docs/reference/bootstrap_contract.md#public-editor-api-version-1).
+
+The required hosted CI gate passes typecheck, three protocol tests and VSIX
+packaging on Linux, macOS and Windows. Those are packaging checks, not another
+installed editor replay; CI archive bytes differ from the published VSIX.
+[CI and native verification](HISTORY.md#close-v4-02).
+
+## Limits and Follow-up
+
+- Linux/aarch64 and Windows/arm64 are not qualified installed-VSIX hosts
+  for 0.5.0. Earlier source or protocol checks do not extend the release matrix.
+- Cursor, VSCodium, remote or web editors, debugger workflows and first-build
+  SDK acquisition inside the editor are not covered by the release replays.
+- No Marketplace or Open VSX listing. Publisher signatures are verified
+  separately from VS Code; the editor does not validate them.
+- The 0.5.0 queue is closed. The icon, extension metadata and CHANGELOG
+  (V4-03) belong to the next candidate. Broader project UX and debugging stay
+  [planned](TODO.md#planned).

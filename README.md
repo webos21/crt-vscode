@@ -5,17 +5,35 @@ from VS Code. The CRT SDK supplies runtime and compiler policy. The extension
 delegates builds, SDK selection and project state to `crt-cli`.
 [CRT](https://github.com/webos21/crt) · [CRT-CLI](https://github.com/webos21/crt-cli).
 
-**Status: 0.5.0 is published on [GitHub Releases](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0)** as `crt-vscode-0.5.0.vsix`, with detached
-signatures for it and for `SHA256SUMS` (verify them with the [pinned publisher key](https://github.com/webos21/crt/blob/main/docs/security/publisher_signing.md)
-before installing). It is not on the Marketplace or Open VSX. The file is architecture-independent. It was replayed in a clean profile on **macOS/arm64, Linux/x86_64 and
-Windows/x64** only; other hosts, Cursor, VSCodium and debugging were not verified ([ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#vsix-050-identity-and-the-verified-editor-hosts-2026-12-02)).
-`npm run package` builds a VSIX from source, but the published file is the artifact to install: a rebuild has the same files and different archive bytes.
-Editor integration and distribution gates are tracked in [TODO](TODO.md). See [STATUS](STATUS.md) for recorded verification.
-Completed changes are recorded in [HISTORY](HISTORY.md).
+## Install 0.5.0
+
+Download `crt-vscode-0.5.0.vsix` from the signed
+[0.5.0 GitHub release](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0).
+This is a regular release, not a Marketplace or Open VSX listing.
+Verify the VSIX and `SHA256SUMS` with their separate detached signatures and
+the independently trusted
+[publisher key](https://github.com/webos21/crt/blob/main/docs/security/publisher_signing.md).
+Install the verified file with **Extensions: Install from VSIX...** in VS Code
+or, if the `code` command is on your PATH:
+
+```sh
+code --install-extension crt-vscode-0.5.0.vsix
+```
+
+Install [CRT-CLI 0.5.0 and the matching Dev SDK](https://github.com/webos21/crt-cli#download-crt-cli-050).
+Open a trusted folder containing `crt.json` and set `crt.cliPath` to the absolute
+path of that CLI. The extension uses Editor API 1. The manifest requires
+VS Code `^1.90.0`; the exact tested versions are in [STATUS](STATUS.md#verified-editor-hosts).
+
+The VSIX is architecture-independent. The installed release workflow is verified
+on **Linux/x86_64, macOS/arm64 and Windows/x64**. Installing it on another host
+does not imply verified support there.
+[Status](STATUS.md) · [Work queue](TODO.md) · [History](HISTORY.md) ·
+[Monthly archive](docs/history/README.md).
 
 ## Works Today
 
-The scaffold contributes:
+The extension provides:
 
 - Workspace activation for `crt.json` and a `crt` task provider.
 - `CRT: CLI Info`, also available from the CRT status bar item, shows the
@@ -29,16 +47,16 @@ The scaffold contributes:
   prerequisites alongside the read-only CLI report in the CRT output
   channel. `CRT: Export compile_commands.json` writes the compilation
   database through the CLI. Both commands require editor API 1.
-- Set `crt.cliPath` to an absolute path. For Project Info and compilation
-  database export, select a source-built CLI that advertises editor API 1.
+- Workspace Trust checks and separate approval for starting Build. Opening a
+  folder does not acquire an SDK.
 
-Build, Test, Run and Doctor passed in the Linux/x86_64 Extension Development
-Host with real C and C++ fixtures and an installed Dev SDK.
-[Native task verification](HISTORY.md#verify-native-cli-tasks-in-the-development-host-v1-06).
+Build, Test, Run and Doctor were exercised with real C and C++ projects using
+the installed VSIX and released CLI and SDK, not just the source checkout.
+[Verified workflow](HISTORY.md#close-v4-02).
 
 ## clangd
 
-Use a source-built CLI that advertises editor API 1. `CRT: Project Info` can
+Use CRT-CLI 0.5.0 or another CLI verified to provide Editor API 1. `CRT: Project Info` can
 diagnose an unresolved project. Configure its SDK and LLVM tools explicitly
 before exporting a database. Run `CRT: Export compile_commands.json` again
 to refresh it after changing the build inputs. clangd discovers the default
@@ -49,11 +67,10 @@ in an existing configuration. The export offers **Find clangd** when the
 clangd extension is absent.
 [Public CLI contract](https://github.com/webos21/crt-cli/blob/3733aeb108bcad5ba45f9feec234330d5c4ddbc4/docs/reference/bootstrap_contract.md#public-editor-api-version-1).
 
-The Linux/x86_64 Development Host check verified C++ completion, definition
-navigation and diagnostics against a real build for the recorded fixture.
-macOS/arm64, Windows/x64, Cursor, VSCodium, debugging and verified VSIX
-distribution have later gates.
-[Linux clangd verification](HISTORY.md#verify-the-linux-clangd-workflow-v1-10) · [Planned work](TODO.md#planned).
+The installed-VSIX replays verified the compilation database and clangd
+integration on the three listed hosts with their recorded tools. Debugging,
+Cursor and VSCodium are not part of the release scope.
+[Editor evidence](STATUS.md#verified-editor-hosts) · [Planned work](TODO.md#planned).
 
 ## Development
 
@@ -62,6 +79,9 @@ npm ci
 npm run typecheck
 npm test
 ```
+
+`npm run package` builds a VSIX for local testing. A rebuild can produce
+different archive bytes; install the signed release file when testing 0.5.0.
 
 In VS Code, press F5 using **Run Extension** to start the Extension
 Development Host. Open a trusted folder containing `crt.json` and set
@@ -72,7 +92,7 @@ CRT asks for Build approval at launch, including for a `crt` build task from
 `tasks.json`. Build approval is separate from Workspace Trust and VS Code's
 permission to run automatic tasks. CRT commands and tasks require a trusted
 workspace.
-[CLI Previews](https://github.com/webos21/crt-cli#download-the-previews) ·
+[CLI releases](https://github.com/webos21/crt-cli#download-crt-cli-050) ·
 [CLI project setup](https://github.com/webos21/crt-cli#try-the-local-workflow).
 
 ## Related Repositories
