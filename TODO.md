@@ -40,7 +40,11 @@ under an active tranche only to make its execution order legible.
 
 ## In Progress
 
-No active 0.5.0 release items remain.
+No VSIX change is required for the
+[Dev SDK 0.6.0 release](https://github.com/webos21/crt/blob/main/TODO.md#dev-sdk-060-qualification-and-release).
+Before claiming editor compatibility with 0.6.0, replay the installed VSIX
+with the exact verified CLI and SDK combination on each advertised host and
+record the result. No new VSIX release is in scope.
 
 ## Planned
 
