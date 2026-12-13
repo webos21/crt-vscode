@@ -9,6 +9,41 @@ This file keeps the current month's detailed entries.
 [November](docs/history/HISTORY-2026-11.md) is summarized in the
 [monthly archive](docs/history/README.md), with original Git records.
 
+## 2026-12-14
+
+### Replay installed VSIX Run cancellation on macOS arm64
+
+Reinstalled the signed public [VSIX 0.5.0](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0)
+(`5eeaeab4...1fea`) in a clean VS Code 1.150.0 arm64 profile on macOS 27.2.1
+(26B131), Xcode 27.2 (27B52). The nine installed VSIX payload files matched the
+archive apart from VS Code's install metadata. `crt.cliPath` pointed directly
+to the verified [CLI 0.6.0](https://github.com/webos21/crt-cli/releases/tag/v0.6.0%2Bmacos.arm64)
+executable (`1ab879a5...4f33`), without a recording wrapper. The
+[Dev SDK 0.6.0](https://github.com/webos21/crt/releases/tag/v0.6.0%2Bmacos.arm64)
+installed with `signature_verified`; the project lock selected SDK content
+`0a60afc9...ff32` and contract `4996fc76...361e` from that private SDK store.
+
+Two rounds passed all three actions in the real VS Code workbench:
+
+| Action during Run | Result in both rounds |
+| --- | --- |
+| Ctrl-C in the integrated Bash terminal | The shell received CLI exit code 130. |
+| Ctrl-C in the CRT Run task terminal | VS Code reported process exit code 130 and ended the task. |
+| Stop Task via the Terminate Task picker | Selecting `crt: run` ended and removed the task. VS Code supplied no numeric exit code. |
+
+Before each action, the CLI, C program and its forked child were verified live.
+After each action, all three were gone, an unrelated `sleep` survived,
+`crt.lock` was byte-identical, and a new VS Code Run exited 0. This covers
+application Run, not editor cancellation during a build, test or port execution.
+Cold Build, Doctor, Test, Run and warm Build passed for both C and C++ in the
+fresh editor profile. Each warm build reused three steps, executed none and
+preserved its SDK lock. Each exported compilation database contained four
+entries. The [earlier installed-VSIX workflow](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#macos-arm64-installed-vsix-050-with-cli-060-2026-12-13)
+separately passed 43/43, including Workspace Trust and clangd. Local cancellation
+receipts and the driver are in CRT's ignored `out/vsix-macos-cancel-20261214.fxH64F/`
+(`logs/cancellation.jsonl`, SHA-256 `98e066d6052af08974f48e52cd648eea1145c4271f22a3a089189f9c638e85c8`;
+workflow receipts in `logs/workflow-r2.jsonl`).
+
 ## 2026-12-13
 
 ### Replay the public VSIX 0.5.0 with CLI and Dev SDK 0.6.0 on Linux x64
