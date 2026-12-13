@@ -9,6 +9,53 @@ This file keeps the current month's detailed entries.
 [November](docs/history/HISTORY-2026-11.md) is summarized in the
 [monthly archive](docs/history/README.md), with original Git records.
 
+## 2026-12-13
+
+### Replay the public VSIX 0.5.0 with CLI and Dev SDK 0.6.0 on Linux x64
+
+Installed the signed public `webos21.crt-vscode` 0.5.0 in a clean VS Code
+1.150.0 x64 profile on Ubuntu 26.04.1 LTS (glibc 2.43). The installed
+extension files match the archive after removing the installer's
+`package.json` metadata. The replay used Ubuntu LLVM and clangd 21.1.8
+and the LLVM clangd extension 0.6.0.
+
+| Input | Verified identity |
+| --- | --- |
+| [VSIX 0.5.0](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0) | Tag commit `6531d298744cdebb67cffcf7a593b23e4b89bb6a`, archive SHA-256 `5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea` |
+| [CLI 0.6.0 Linux x64](https://github.com/webos21/crt-cli/releases/tag/v0.6.0%2Blinux.x64) | Producer `09dc4bc0ac8b0c635758aad5505108cfefc95473`, executable SHA-256 `1125a89f27830582bf24f6e7c66112eee7b6686cf97e295223aca7f721e8c164`, Editor API 1 |
+| [Dev SDK 0.6.0 Linux x64](https://github.com/webos21/crt/releases/tag/v0.6.0%2Blinux.x64) | Producer `18efe628a15da038da3ed28c91944693001b223f`, content SHA-256 `7c6ee50d6d2ea9005830d4a45a1311ed6230ee2e46b93f893479e40088ab3ad3`, contract SHA-256 `1c9c92233979ebebf0a6d8ef4bc9b604c7f07a1da00e7dc21150782c1cfeae3a` |
+
+All 40 workflow checks passed in paths containing spaces and Hangul. With
+an empty SDK store, Restricted Mode launched no CLI and opening or
+trusting the workspace acquired no SDK. Canceling the build consent
+dialog launched only the version probe. CLI Info and Project Info used
+read-only commands. The driver then installed the signed SDK explicitly
+with `crt-cli sdk install` and recorded `signature_verified`. C and C++
+passed Doctor, cold Build, Test, Run and warm Build with three commands
+reused and unchanged resolved locks. The exported compilation arguments
+matched the executed arguments after removing dependency-file options.
+clangd passed C parsing and C++ completion, definition, diagnostic
+parity and diagnostic clearing after repair.
+
+The cancellation replay ran the public executable directly with a C
+program that forks a long-lived child. Both rounds passed all three
+actions in the real VS Code window.
+
+| Action during Run | Result in both rounds |
+| --- | --- |
+| Ctrl-C in the integrated Bash terminal | Shell received CLI exit code 130. |
+| Ctrl-C in the CRT Run task terminal | VS Code reported task process exit code 130 and ended the task. |
+| Stop Task through VS Code's Terminate Task picker | Selecting `crt: run` ended and removed the task. VS Code supplied no numeric exit code. |
+
+In each case the CLI, program and forked child disappeared from
+`/proc`, the unrelated control process survived, `crt.lock` was
+byte-identical and the subsequent Run exited 0. Scope is Linux x64
+application Run. Editor cancellation during build, test or port
+execution was outside this replay. Local receipts and the harness are
+in `crt-vsix-050-cli-060-linux-x64.wfDDzU/` beside the checkouts.
+The [CLI compatibility ledger](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#macos-arm64-installed-vsix-050-with-cli-060-2026-12-13)
+records the separate macOS arm64 workflow.
+
 ## 2026-12-02
 
 ### Skip the extension build matrix for documentation-only CI

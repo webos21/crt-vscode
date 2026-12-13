@@ -46,6 +46,12 @@ Before claiming editor compatibility with 0.6.0, replay the installed VSIX
 with the exact verified CLI and SDK combination on each advertised host and
 record the result. No new VSIX release is in scope.
 
+- Linux x64 passed the [installed workflow and cancellation replay](HISTORY.md#replay-the-public-vsix-050-with-cli-and-dev-sdk-060-on-linux-x64).
+- macOS arm64 passed the [installed workflow](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#macos-arm64-installed-vsix-050-with-cli-060-2026-12-13).
+  Integrated terminal Ctrl-C and Stop Task remain open there.
+- Windows x64 still needs the installed workflow, integrated terminal
+  Ctrl-C and Stop Task with the public 0.6.0 pair.
+
 ## Planned
 
 ### V2 - Project UX
