@@ -50,8 +50,8 @@ record the result. No new VSIX release is in scope.
 - macOS arm64 passed the [installed workflow](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#macos-arm64-installed-vsix-050-with-cli-060-2026-12-13).
   [Integrated terminal Ctrl-C, CRT Run task Ctrl-C and Stop Task](HISTORY.md#replay-installed-vsix-run-cancellation-on-macos-arm64)
   also passed for application Run.
-- Windows x64 still needs the installed workflow, integrated terminal
-  Ctrl-C and Stop Task with the public 0.6.0 pair.
+- Windows x64 passed the [installed workflow and cancellation replay](HISTORY.md#replay-the-installed-vsix-050-with-cli-and-dev-sdk-060-on-windows-x64).
+  Terminal input and Stop Task each cleaned up the application tree and allowed a successful rerun.
 
 ## Planned
 

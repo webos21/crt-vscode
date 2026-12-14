@@ -11,6 +11,44 @@ This file keeps the current month's detailed entries.
 
 ## 2026-12-14
 
+### Replay the installed VSIX 0.5.0 with CLI and Dev SDK 0.6.0 on Windows x64
+
+The signed public [VSIX 0.5.0](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0)
+(`5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`) was installed in
+an isolated Windows 11 24H2 x64 profile. All nine installed payload files matched the
+archive after removing the installer's package metadata. The extension used the public
+[CLI 0.6.0](https://github.com/webos21/crt-cli/releases/tag/v0.6.0%2Bwindows.x64) executable
+(`9545ea4350bbca7a026aaf6b378f506a243dac88d57c2ff64f76aa318680c2a8`) directly with Editor API 1.
+The private SDK store held signed Dev SDK `v0.6.0+windows.x64.2` from CRT `3d051f66`,
+with content `0f6e1a9c8fc4ebd256aaa2db30fe3840b4acb32e404bc265dbb2a80215035bf0`.
+
+In VS Code 1.149.0, Restricted Mode blocked all seven CRT commands without a task launch
+or lock change. Trusting the workspace and canceling Build left the SDK store empty.
+After explicit signed SDK installation, the C project passed Build, Doctor, Test, Run and
+a warm Test that reused all build steps. In VS Code 1.150.0, a fresh C++ project passed
+approved cold and warm Build, Doctor, Test and Run. Warm Build reused all three steps.
+Both compilation databases matched four compiler argument arrays from editor tasks.
+LLVM clangd extension 0.6.0 with clangd 22.1.8 resolved the installed SDK's `<stdio.h>`
+on both fixtures and the C++ project definition.
+
+On VS Code 1.150.0 x64, both rounds of each application Run cancellation path passed.
+
+| Cancellation path | Result in both rounds |
+| --- | --- |
+| Integrated terminal running the pinned CLI | VS Code and the CLI reported exit `130`. |
+| Integrated terminal of the installed extension's CRT Run task | The CLI exited `130`, and VS Code recorded task exit `130`. |
+| VS Code Stop Task on the sole active CRT Run task | Windows reported process exit `1`. The editor reported task end with no numeric exit code. |
+
+The test sent `U+0003` through the [VS Code terminal input command](https://code.visualstudio.com/docs/terminal/advanced#_custom-sequence-keyboard-shortcuts).
+This exercises the integrated terminal input and native process cancellation. A physical
+key press and the desktop shortcut mapping were outside this replay. Every case observed the
+CLI and three nested application processes before cancellation and zero owned survivors
+afterward. An unrelated process survived, `crt.lock` was unchanged, and the next CRT Run
+exited `0`. The check covers application Run cancellation.
+
+Raw results are in the CLI workspace under `out/w6e/logs/`. The `cancellation-150.json`
+index SHA-256 is `ed8c342253730df796ef065d9d70f9992525771f1959d0024d8c9c017f24c726`.
+
 ### Replay installed VSIX Run cancellation on macOS arm64
 
 Reinstalled the signed public [VSIX 0.5.0](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0)
