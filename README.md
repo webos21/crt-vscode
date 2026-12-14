@@ -20,14 +20,14 @@ or, if the `code` command is on your PATH:
 code --install-extension crt-vscode-0.5.0.vsix
 ```
 
-Install [CRT-CLI 0.5.0 and the matching Dev SDK](https://github.com/webos21/crt-cli#download-crt-cli-050).
+Install [CRT-CLI 0.6.0 and Dev SDK 0.6.0](https://github.com/webos21/crt-cli#download-crt-cli-060)
+for your host. Use the `v0.6.0+windows.x64.2` Dev SDK on Windows/x64.
 Open a trusted folder containing `crt.json` and set `crt.cliPath` to the absolute
 path of that CLI. The extension uses Editor API 1. The manifest requires
 VS Code `^1.90.0`; the exact tested versions are in [STATUS](STATUS.md#verified-editor-hosts).
 
-The VSIX is architecture-independent. The installed release workflow is verified
-on **Linux/x86_64, macOS/arm64 and Windows/x64**. Installing it on another host
-does not imply verified support there.
+The same architecture-independent VSIX 0.5.0 was installed and verified with
+CLI and Dev SDK 0.6.0 on **Linux/x86_64, macOS/arm64 and Windows/x64**.
 [Status](STATUS.md) · [Work queue](TODO.md) · [History](HISTORY.md) ·
 [Monthly archive](docs/history/README.md).
 
@@ -50,13 +50,14 @@ The extension provides:
 - Workspace Trust checks and separate approval for starting Build. Opening a
   folder does not acquire an SDK.
 
-Build, Test, Run and Doctor were exercised with real C and C++ projects using
-the installed VSIX and released CLI and SDK, not just the source checkout.
-[Verified workflow](HISTORY.md#close-v4-02).
+The installed VSIX passed Build, Test, Run and Doctor with C and C++ projects.
+The editor replays also passed application Run cancellation using Ctrl-C in the
+integrated terminal and CRT Run task terminal, and VS Code Stop Task.
+[Verified workflows](STATUS.md#verified-editor-hosts).
 
 ## clangd
 
-Use CRT-CLI 0.5.0 or another CLI verified to provide Editor API 1. `CRT: Project Info` can
+Use CRT-CLI 0.6.0 or another CLI verified to provide Editor API 1. `CRT: Project Info` can
 diagnose an unresolved project. Configure its SDK and LLVM tools explicitly
 before exporting a database. Run `CRT: Export compile_commands.json` again
 to refresh it after changing the build inputs. clangd discovers the default
@@ -92,7 +93,7 @@ CRT asks for Build approval at launch, including for a `crt` build task from
 `tasks.json`. Build approval is separate from Workspace Trust and VS Code's
 permission to run automatic tasks. CRT commands and tasks require a trusted
 workspace.
-[CLI releases](https://github.com/webos21/crt-cli#download-crt-cli-050) ·
+[CLI releases](https://github.com/webos21/crt-cli#download-crt-cli-060) ·
 [CLI project setup](https://github.com/webos21/crt-cli#try-the-local-workflow).
 
 ## Related Repositories

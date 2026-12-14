@@ -18,7 +18,6 @@ This queue owns the current focus and planned work for V0-V4.
 - Keep detailed results and per-host evidence in HISTORY or the owning
   acceptance document. Refresh [STATUS](STATUS.md) only when explicitly asked.
 
-The completed V0, Linux V1 and 0.5.0 release evidence is linked below.
 [STATUS](STATUS.md) retains its dated evidence snapshot.
 
 Task IDs are scoped to their topic heading. Refer to the repository and topic
@@ -38,20 +37,10 @@ under an active tranche only to make its execution order legible.
 [Completed VSIX 0.5.0 release](HISTORY.md#publish-the-050-vsix-r05-06) ·
 [Native replay and hosted gate](HISTORY.md#close-v4-02).
 
-## In Progress
-
-No VSIX change is required for the
-[Dev SDK 0.6.0 release](https://github.com/webos21/crt/blob/main/docs/acceptance/release_qualification.md#dev-sdk-060-public-releases-r06-03-r06-04-2026-12-10).
-Before claiming editor compatibility with 0.6.0, replay the installed VSIX
-with the exact verified CLI and SDK combination on each advertised host and
-record the result. No new VSIX release is in scope.
-
-- Linux x64 passed the [installed workflow and cancellation replay](HISTORY.md#replay-the-public-vsix-050-with-cli-and-dev-sdk-060-on-linux-x64).
-- macOS arm64 passed the [installed workflow](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#macos-arm64-installed-vsix-050-with-cli-060-2026-12-13).
-  [Integrated terminal Ctrl-C, CRT Run task Ctrl-C and Stop Task](HISTORY.md#replay-installed-vsix-run-cancellation-on-macos-arm64)
-  also passed for application Run.
-- Windows x64 passed the [installed workflow and cancellation replay](HISTORY.md#replay-the-installed-vsix-050-with-cli-and-dev-sdk-060-on-windows-x64).
-  Terminal input and Stop Task each cleaned up the application tree and allowed a successful rerun.
+[Completed installed VSIX 0.5.0 replay with CLI and Dev SDK 0.6.0](STATUS.md#verified-editor-hosts) ·
+[Linux/x86_64](HISTORY.md#replay-the-public-vsix-050-with-cli-and-dev-sdk-060-on-linux-x64) ·
+[macOS/arm64](HISTORY.md#replay-installed-vsix-run-cancellation-on-macos-arm64) ·
+[Windows/x64](HISTORY.md#replay-the-installed-vsix-050-with-cli-and-dev-sdk-060-on-windows-x64).
 
 ## Planned
 
