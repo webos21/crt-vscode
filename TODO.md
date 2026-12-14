@@ -42,6 +42,8 @@ under an active tranche only to make its execution order legible.
 [macOS/arm64](HISTORY.md#replay-installed-vsix-run-cancellation-on-macos-arm64) ·
 [Windows/x64](HISTORY.md#replay-the-installed-vsix-050-with-cli-and-dev-sdk-060-on-windows-x64).
 
+## In Progress
+
 ## Planned
 
 ### V2 - Project UX
