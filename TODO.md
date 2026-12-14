@@ -44,6 +44,22 @@ under an active tranche only to make its execution order legible.
 
 ## In Progress
 
+### VF06 — Full SDK 0.6.0 editor replay
+
+[CRT producer SDK-02](https://github.com/webos21/crt/blob/main/TODO.md#sdk-02--full-sdk-060) ·
+[CLI consumer P2](https://github.com/webos21/crt-cli/blob/main/TODO.md#p2--full-sdk-060-consumer)
+
+- [ ] **VF06-01** Use an installed VSIX with the reviewed CLI candidate and
+  immutable Full SDK. Verify project information, compiler database/clangd,
+  build/test/run tasks and UI/Web example startup through Editor API 1.
+  Acquisition follows Workspace Trust and explicit command or task selection.
+- [ ] **VF06-02** Replay integrated-terminal Ctrl-C, Stop Task and child/worker
+  cleanup for the Full workflow. Check that an independent Dev SDK project
+  keeps its lock, diagnostics and tasks.
+- [ ] **VF06-03** Replay on the advertised native SDK hosts after promotion.
+  Record the exact VSIX, editor, clangd, CLI and SDK identities with native
+  evidence. Route producer and CLI defects to their owning queues.
+
 ## Planned
 
 ### V2 - Project UX
