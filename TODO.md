@@ -49,16 +49,25 @@ under an active tranche only to make its execution order legible.
 [CRT producer SDK-02](https://github.com/webos21/crt/blob/main/TODO.md#sdk-02--full-sdk-060) ·
 [CLI consumer P2](https://github.com/webos21/crt-cli/blob/main/TODO.md#p2--full-sdk-060-consumer)
 
-- [ ] **VF06-01** Use an installed VSIX with the reviewed CLI candidate and
-  immutable Full SDK. Verify project information, compiler database/clangd,
-  build/test/run tasks and UI/Web example startup through Editor API 1.
-  Acquisition follows Workspace Trust and explicit command or task selection.
-- [ ] **VF06-02** Replay integrated-terminal Ctrl-C, Stop Task and child/worker
-  cleanup for the Full workflow. Check that an independent Dev SDK project
-  keeps its lock, diagnostics and tasks.
-- [ ] **VF06-03** Replay on the advertised native SDK hosts after promotion.
-  Record the exact VSIX, editor, clangd, CLI and SDK identities with native
-  evidence. Route producer and CLI defects to their owning queues.
+The extension owns editor behavior, not SDK installation or build policy.
+Start on the reviewed macOS SDK/CLI candidate; final replay uses the published
+SDK and Full-capable CLI after P2-04.
+
+- [ ] **VF06-01** Install VSIX 0.5.0 in a fresh profile with the reviewed CLI
+  candidate and immutable Full SDK. Through Editor API 1, verify the
+  installed/selected Dev vs Full state and missing or incompatible SDK diagnosis.
+  Verify compilation database refresh after a Full project lock change, clangd
+  using the selected SDK, and Build/Test/Run and UI/Web startup. Require
+  Workspace Trust and explicit user action before acquisition. This is the
+  Full scope of V2-01, V2-03 and V2-04.
+- [ ] **VF06-02** Replay integrated-terminal Ctrl-C and Stop Task for Full UI/Web
+  Run. Verify the CLI, app, children and Web workers are gone, the next Run
+  succeeds, and a separate Dev project keeps its lock, diagnostics and tasks.
+- [ ] **VF06-03** Repeat the installed workflow on each native editor host to
+  be advertised. Record the exact VSIX, editor, clangd, CLI and SDK identities
+  with the results. If editor code changes are required, qualify and publish a
+  new VSIX with release metadata, CI package checks and installed public replay
+  (Full release scope of V4-03). Keep the signed VSIX 0.5.0 unchanged.
 
 ## Planned
 
@@ -70,17 +79,16 @@ for V2-01,
 [bounded D3 port command replay](https://github.com/webos21/crt-cli/blob/main/docs/acceptance/sdk_install_acceptance.md#port-command-d3-linuxx86_64-2026-11-09)
 for V2-02 and
 [the public editor API contract](https://github.com/webos21/crt-cli/blob/3733aeb108bcad5ba45f9feec234330d5c4ddbc4/docs/reference/bootstrap_contract.md#public-editor-api-version-1)
-for V2-03 and V2-04. The extension still needs to verify display and refresh against the
-selected CLI.
+for V2-03 and V2-04. The Full SDK scope moved to [VF06](#vf06--full-sdk-060-editor-replay).
 
-- [ ] **V2-01** SDK status from implemented `sdk list --json` results; validate its current
-  envelope/data contract before presenting an installed/selected SDK view.
+- [ ] **V2-01** General installed SDK inventory and selection view from
+  `sdk list --json`; validate the envelope for workflows beyond VF06.
 - [ ] **V2-02** Port list from implemented `port list --json`; represent the current bounded
   D3 scope honestly. SQLite/libpng resolution remains CLI D4 work.
-- [ ] **V2-03** Detect `crt.lock` changes and offer to refresh compile_commands.
-- [ ] **V2-04** Improve the presentation and recovery actions for broader
-  structured CLI failures. Build on the existing Project Info diagnostics and
-  Clang problem matcher.
+- [ ] **V2-03** Add general workspace-wide lock watching and refresh prompts
+  beyond the Full project selection changes exercised in VF06.
+- [ ] **V2-04** Improve recovery for structured CLI failures beyond Full
+  installation and selection. Build on Project Info and the Clang problem matcher.
 - Principle: SDK downloads and port builds only with user consent; honor Workspace Trust.
 - Acceptance: displayed state matches actual CLI state and exact project pins.
 
@@ -104,11 +112,9 @@ linter scope separately under V3-04.
 
 ### Follow-up VSIX distribution
 
-- [ ] **V4-03** Prepare the icon, extension metadata and CHANGELOG for the
-  next release. State Editor API 1, SDK requirements and verified editor
-  hosts. Treat the updated package as a new candidate: check its contents
-  in CI and repeat the installed-VSIX acceptance before publication.
-  Do not replace the [signed 0.5.0 archive](HISTORY.md#publish-the-050-vsix-r05-06).
+- [ ] **V4-03** Prepare the icon, extension metadata and CHANGELOG for a general
+  release. Keep the existing package-content and installed-VSIX gates; a
+  package required for Full compatibility is covered by [VF06](#vf06--full-sdk-060-editor-replay).
 
 - [ ] **V4-04** Publish to Marketplace / Open VSX only when the owner asks.
   The initial 0.5.0 VSIX is already available through GitHub Releases.
