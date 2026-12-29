@@ -53,6 +53,10 @@ The extension owns editor behavior, not SDK installation or build policy.
 Start on the reviewed macOS SDK/CLI candidate; final replay uses the published
 SDK and Full-capable CLI after P2-04.
 
+[Linux x64 Wayland replay](HISTORY.md#replay-linux-x64-ui-and-web-launch-with-the-wayland-app-run-fix)
+passed normal UI and Web launch and Run cancellation with the source-built
+CLI and the signed Full SDK serial 2.
+
 - [ ] **VF06-01** Install VSIX 0.5.0 in a fresh profile with the reviewed CLI
   candidate and immutable Full SDK. Through Editor API 1, verify the
   installed/selected Dev vs Full state and missing or incompatible SDK diagnosis.

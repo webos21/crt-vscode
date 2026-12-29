@@ -9,6 +9,72 @@ This file keeps the current month's detailed entries.
 [November](docs/history/HISTORY-2026-11.md) is summarized in the
 [monthly archive](docs/history/README.md), with original Git records.
 
+## 2026-12-29
+
+### Replay Full SDK 0.6.0 serial 2 with the installed VSIX on Linux x64
+
+Installed the signed public [VSIX 0.5.0](https://github.com/webos21/crt-vscode/releases/tag/v0.5.0)
+in a private VS Code 1.151.1 x64 profile on Ubuntu 26.04.1 LTS with GNOME
+Wayland, LLVM and clangd 21.1.8, and the clangd extension 0.6.0. The
+archive SHA-256 is `5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`.
+The installed extension files matched the archive after removing VS Code's
+package metadata.
+The profile pointed directly to the Full-capable
+[CLI stage-2 candidate](https://github.com/webos21/crt-cli/actions/runs/52191300191),
+build commit `1bca6b8cf05994039431fad5ea5d3f55ec78e366`, executable SHA-256
+`fb99c236aeb7408b8f9a26fd41570575004cd35e5194b0970ee4c054d8415708`.
+The [public Linux x64 Full SDK serial 2](https://github.com/webos21/crt/releases/tag/v0.6.0%2Bfull.linux.x64.2)
+was installed explicitly through the CLI. The
+[CLI replay](https://github.com/webos21/crt-cli/blob/75dccc370696e8f9581700455772ccf1154436f0/docs/acceptance/sdk_install_acceptance.md#public-full-sdk-060-serial-2-on-linux-x64-p2-03)
+owns the signed installation and exact SDK pins.
+
+Both projects built in the installed VSIX after Workspace Trust and Build
+approval. Their default visible launches failed because the CLI child
+environment omitted `XDG_RUNTIME_DIR` and `WAYLAND_DISPLAY`. A control
+added the two variables and ran the same binaries successfully. The
+subsequent editor replay supplied the variables from test fixtures.
+
+- UI Build, Test and Run passed with 24 presented frames and successful
+  pixel and scripted input checks. Web Build, Test and Run passed with
+  a visible window and successful HTML load, pixel and JavaScript checks.
+- Ctrl-C in each CRT Run task terminal returned 130. Stop Task ended both
+  tasks. The CLI and applications exited, including the Web host,
+  WebProcess and NetworkProcess. Each subsequent Run exited 0 with the
+  same project lock.
+- The VSIX exported two compilation database entries per Full project.
+  clangd used the installed Full SDK. Warm Build reused both actions
+  for each project. The Dev control passed Doctor, Build, Test and Run
+  with the Dev selection and unchanged lock.
+
+Local reports are under `out/vf06-full-060-2-linux-x64/results/`.
+This candidate replay covers the tested Linux x64 profile and fixtures.
+The follow-up below records normal visible launch with the source-built CLI.
+
+### Replay Linux x64 UI and Web launch with the Wayland app-run fix
+
+The signed public VSIX 0.5.0 ran in a fresh VS Code 1.151.1 x64 profile
+on the same Ubuntu 26.04.1 Wayland host with clangd 21.1.8. The modified
+CLI was built locally from `057ca3cce04e46dd4656750da17b6df558a67a6d` with
+executable SHA-256
+`b6b0f170c6a3224ddd5c224ce86c5611086a09c5cbe14f4f88ef477949e6127d`.
+The CLI acquired the same signed public Full SDK 0.6.0 serial 2 in an
+empty store. Both applications ran with the normal editor task environment.
+The CLI supplied the Wayland variables to the child processes.
+
+- UI presented 24 frames and passed pixel and scripted input checks.
+  Web displayed a native window and passed HTML load, pixel and JavaScript
+  checks. Both Build and Test tasks passed.
+- Ctrl-C returned 130 for both apps. Stop Task ended both tasks.
+  The CLI, apps and Web workers exited. Each subsequent Run succeeded
+  and each warm Build reused two actions with the same lock.
+- The VSIX exported the compilation databases and clangd used the
+  installed Full SDK. The Dev control retained its lock and task results.
+
+The [CLI acceptance record](https://github.com/webos21/crt-cli/blob/75dccc370696e8f9581700455772ccf1154436f0/docs/acceptance/sdk_install_acceptance.md#linux-wayland-app-run-follow-up)
+owns the app-run contract and candidate identity. Editor receipts are in
+`out/vf06-full-060-2-wayland-linux-x64/results/`. The final public
+CLI/VSIX replay is tracked in VF06.
+
 ## 2026-12-14
 
 ### Replay the installed VSIX 0.5.0 with CLI and Dev SDK 0.6.0 on Windows x64
