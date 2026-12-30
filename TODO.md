@@ -37,60 +37,16 @@ under an active tranche only to make its execution order legible.
 [Completed VSIX 0.5.0 release](HISTORY.md#publish-the-050-vsix-r05-06) ·
 [Native replay and hosted gate](HISTORY.md#close-v4-02).
 
-[Completed installed VSIX 0.5.0 replay with CLI and Dev SDK 0.6.0](STATUS.md#verified-editor-hosts) ·
+[Completed installed VSIX 0.5.0 replay with CLI and Dev SDK 0.6.0](STATUS.md#verified-editor-hosts-dev-sdk) ·
 [Linux/x86_64](HISTORY.md#replay-the-public-vsix-050-with-cli-and-dev-sdk-060-on-linux-x64) ·
 [macOS/arm64](HISTORY.md#replay-installed-vsix-run-cancellation-on-macos-arm64) ·
 [Windows/x64](HISTORY.md#replay-the-installed-vsix-050-with-cli-and-dev-sdk-060-on-windows-x64).
 
+[Completed Full SDK 0.6.0 editor replay (VF06-01 through VF06-03)](STATUS.md#verified-editor-hosts-full-sdk).
+
 ## In Progress
 
-### VF06 — Full SDK 0.6.0 editor replay
-
-[CRT producer SDK-02](https://github.com/webos21/crt/blob/main/TODO.md#sdk-02--full-sdk-060) ·
-[CLI consumer P2](https://github.com/webos21/crt-cli/blob/main/TODO.md#p2--full-sdk-060-consumer)
-
-The extension owns editor behavior, not SDK installation or build policy.
-Start on the reviewed macOS SDK/CLI candidate; final replay uses the published
-SDK and Full-capable CLI after P2-04.
-
-[Linux x64 Wayland replay](HISTORY.md#replay-linux-x64-ui-and-web-launch-with-the-wayland-app-run-fix)
-passed normal UI and Web launch and Run cancellation with the source-built
-CLI and the signed Full SDK serial 2.
-
-[Public CLI 0.7.0 replay on Linux x64](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-linux-x64)
-passed VF06-01 and VF06-02. The other hosts are VF06-03.
-
-[Public CLI 0.7.0 replay on Windows x64](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64)
-passed the same scope, with the Web application run under a short
-`USERPROFILE`.
-
-[Public CLI 0.7.0 replay on macOS arm64](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-macos-arm64)
-passed the same scope. VF06-03 is complete for the three hosts verified for
-0.5.0; no editor code change or new VSIX was needed. Linux/aarch64 and
-Windows/arm64 are not advertised.
-
-Requirements for CRT/CLI: on Windows the Full SDK Web application fails to load
-without naming the cause when its temporary directory is too long for an
-AF_UNIX socket path. `crt-cli` should pass `TEMP`/`TMP` to `app-run`; CRT
-`socketpair()` should cope with a long temporary directory; and
-`crtweb/webview.h` should report why launching failed. The extension does not
-work around this.
-
-- [x] **VF06-01** Install VSIX 0.5.0 in a fresh profile with the reviewed CLI
-  candidate and immutable Full SDK. Through Editor API 1, verify the
-  installed/selected Dev vs Full state and missing or incompatible SDK diagnosis.
-  Verify compilation database refresh after a Full project lock change, clangd
-  using the selected SDK, and Build/Test/Run and UI/Web startup. Require
-  Workspace Trust and explicit user action before acquisition. This is the
-  Full scope of V2-01, V2-03 and V2-04.
-- [x] **VF06-02** Replay integrated-terminal Ctrl-C and Stop Task for Full UI/Web
-  Run. Verify the CLI, app, children and Web workers are gone, the next Run
-  succeeds, and a separate Dev project keeps its lock, diagnostics and tasks.
-- [x] **VF06-03** Repeat the installed workflow on each native editor host to
-  be advertised. Record the exact VSIX, editor, clangd, CLI and SDK identities
-  with the results. If editor code changes are required, qualify and publish a
-  new VSIX with release metadata, CI package checks and installed public replay
-  (Full release scope of V4-03). Keep the signed VSIX 0.5.0 unchanged.
+No active Full SDK 0.6.0 editor release work. Follow-ups are in [Planned](#planned).
 
 ## Planned
 
@@ -102,7 +58,8 @@ for V2-01,
 [bounded D3 port command replay](https://github.com/webos21/crt-cli/blob/main/docs/acceptance/sdk_install_acceptance.md#port-command-d3-linuxx86_64-2026-11-09)
 for V2-02 and
 [the public editor API contract](https://github.com/webos21/crt-cli/blob/3733aeb108bcad5ba45f9feec234330d5c4ddbc4/docs/reference/bootstrap_contract.md#public-editor-api-version-1)
-for V2-03 and V2-04. The Full SDK scope moved to [VF06](#vf06--full-sdk-060-editor-replay).
+for V2-03 and V2-04. The bounded Full SDK scope passed under
+[VF06](STATUS.md#verified-editor-hosts-full-sdk).
 
 - [ ] **V2-01** General installed SDK inventory and selection view from
   `sdk list --json`; validate the envelope for workflows beyond VF06.
@@ -136,8 +93,8 @@ linter scope separately under V3-04.
 ### Follow-up VSIX distribution
 
 - [ ] **V4-03** Prepare the icon, extension metadata and CHANGELOG for a general
-  release. Keep the existing package-content and installed-VSIX gates; a
-  package required for Full compatibility is covered by [VF06](#vf06--full-sdk-060-editor-replay).
+  release. Keep the existing package-content and installed-VSIX gates.
+  [VF06](STATUS.md#verified-editor-hosts-full-sdk) did not require a new VSIX.
 
 - [ ] **V4-04** Publish to Marketplace / Open VSX only when the owner asks.
   The initial 0.5.0 VSIX is already available through GitHub Releases.
@@ -147,6 +104,13 @@ linter scope separately under V3-04.
 Use the existing Node protocol tests as a baseline for a future reusable
 editor acceptance harness. The release VSIX replay in V4-02 records native
 evidence separately.
+
+Replay the [Windows Web launch limitation](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64)
+when the [CRT transport](https://github.com/webos21/crt/blob/main/TODO.md#consumer-driven-crtpal-extensions)
+or [CLI environment](https://github.com/webos21/crt-cli/blob/main/TODO.md#d5---application-workflow)
+changes reach a new published combination. The extension does not replace
+either policy. Require a native installed replay before advertising another
+editor host.
 
 - [ ] **TEST-01** Add a focused test framework (e.g. `@vscode/test-electron`) and CLI mock for
   envelope/version/exit failures and untrusted-workspace behavior; keep real

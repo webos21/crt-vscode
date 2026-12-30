@@ -20,14 +20,20 @@ or, if the `code` command is on your PATH:
 code --install-extension crt-vscode-0.5.0.vsix
 ```
 
-Install [CRT-CLI 0.6.0 and Dev SDK 0.6.0](https://github.com/webos21/crt-cli#download-crt-cli-060)
-for your host. Use the `v0.6.0+windows.x64.2` Dev SDK on Windows/x64.
+Install [CRT-CLI 0.7.0](https://github.com/webos21/crt-cli#download-crt-cli-070)
+and select Dev SDK 0.6.0 or Full SDK 0.6.0 serial 2 for your project. Full is
+opt-in and requires CLI 0.7.0 for this verified combination. Use the
+`v0.6.0+windows.x64.2` Dev SDK when selecting Dev on Windows/x64.
 Open a trusted folder containing `crt.json` and set `crt.cliPath` to the absolute
 path of that CLI. The extension uses Editor API 1. The manifest requires
-VS Code `^1.90.0`; the exact tested versions are in [STATUS](STATUS.md#verified-editor-hosts).
+VS Code `^1.90.0`; the exact tested versions are in [STATUS](STATUS.md).
 
-The same architecture-independent VSIX 0.5.0 was installed and verified with
-CLI and Dev SDK 0.6.0 on **Linux/x86_64, macOS/arm64 and Windows/x64**.
+The signed VSIX 0.5.0 is verified with CLI 0.7.0 and Full SDK on
+**Linux/x86_64 (Wayland), macOS/arm64 and Windows/x64**. The Windows Web
+replay used a short temporary path. Linux/aarch64 and Windows/arm64 are
+not qualified editor hosts for this release.
+[Full replay](STATUS.md#verified-editor-hosts-full-sdk) ·
+[Earlier CLI/Dev SDK 0.6.0 replay](STATUS.md#verified-editor-hosts-dev-sdk).
 [Status](STATUS.md) · [Work queue](TODO.md) · [History](HISTORY.md) ·
 [Monthly archive](docs/history/README.md).
 
@@ -50,14 +56,15 @@ The extension provides:
 - Workspace Trust checks and separate approval for starting Build. Opening a
   folder does not acquire an SDK.
 
-The installed VSIX passed Build, Test, Run and Doctor with C and C++ projects.
+The installed VSIX passed Build, Test, Run and Doctor with C and C++ projects,
+as well as with Full SDK UI and Web applications.
 The editor replays also passed application Run cancellation using Ctrl-C in the
 integrated terminal and CRT Run task terminal, and VS Code Stop Task.
-[Verified workflows](STATUS.md#verified-editor-hosts).
+[Verified workflows](STATUS.md#verified-editor-hosts-full-sdk).
 
 ## clangd
 
-Use CRT-CLI 0.6.0 or another CLI verified to provide Editor API 1. `CRT: Project Info` can
+Use CRT-CLI 0.7.0 or another CLI verified to provide Editor API 1. `CRT: Project Info` can
 diagnose an unresolved project. Configure its SDK and LLVM tools explicitly
 before exporting a database. Run `CRT: Export compile_commands.json` again
 to refresh it after changing the build inputs. clangd discovers the default
@@ -71,7 +78,7 @@ clangd extension is absent.
 The installed-VSIX replays verified the compilation database and clangd
 integration on the three listed hosts with their recorded tools. Debugging,
 Cursor and VSCodium are not part of the release scope.
-[Editor evidence](STATUS.md#verified-editor-hosts) · [Planned work](TODO.md#planned).
+[Editor evidence](STATUS.md#verified-editor-hosts-full-sdk) · [Planned work](TODO.md#planned).
 
 ## Development
 
@@ -87,13 +94,13 @@ different archive bytes; install the signed release file when testing 0.5.0.
 In VS Code, press F5 using **Run Extension** to start the Extension
 Development Host. Open a trusted folder containing `crt.json` and set
 `crt.cliPath` to the absolute path of your chosen CLI. Configure the project
-with its selected Dev SDK and LLVM tools using the CLI guide. With a pinned
+with its selected Dev or Full SDK and LLVM tools using the CLI guide. With a pinned
 `sdk_source` in `.sdk.json`, the first build can download and install that SDK.
 CRT asks for Build approval at launch, including for a `crt` build task from
 `tasks.json`. Build approval is separate from Workspace Trust and VS Code's
 permission to run automatic tasks. CRT commands and tasks require a trusted
 workspace.
-[CLI releases](https://github.com/webos21/crt-cli#download-crt-cli-060) ·
+[CLI releases](https://github.com/webos21/crt-cli#download-crt-cli-070) ·
 [CLI project setup](https://github.com/webos21/crt-cli#try-the-local-workflow).
 
 ## Related Repositories

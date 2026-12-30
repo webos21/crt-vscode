@@ -1,6 +1,6 @@
 # Project Status
 
-Reviewed on **2026-12-31** at extension `499cc55`, with CRT-CLI `9bac4ad`
+Reviewed on **2026-12-31** at extension `9620198`, with CRT-CLI `9bac4ad`
 and CRT `526acbf4` as reference checkouts. This snapshot summarizes recorded
 evidence for the published VSIX and its verified CLI and SDK combinations.
 [Work queue](TODO.md) · [Completed work](HISTORY.md).
@@ -20,14 +20,15 @@ repackaging of it.
 ## Verified Editor Hosts: Full SDK
 
 The signed VSIX 0.5.0 was installed with public CRT-CLI 0.7.0 and the signed
-Full SDK 0.6.0 serial 2, next to a Dev SDK 0.6.0 control project. No extension
-change or new VSIX was needed (VF06).
+Full SDK 0.6.0 serial 2, next to a Dev SDK 0.6.0 control project. VF06-01
+through VF06-03 are complete for the three advertised editor hosts. No
+extension change or new VSIX was needed.
 
 | Editor host | VS Code | clangd | Full SDK content and evidence |
 | --- | --- | --- | --- |
 | Linux/x86_64 (Wayland) | 1.151.1 | 21.1.8 | `5e6b230d7347...`, [UI/Web replay](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-linux-x64) |
 | macOS/arm64 | 1.151.1 | Apple 21.0.0 | `11157cc67de5...`, [104/104 checks](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-macos-arm64) |
-| Windows/x64 | 1.151.1 | 22.1.8 | `fac090110384...`, [UI/Web replay](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64) |
+| Windows/x64 | 1.151.1 | 22.1.8 | `fac090110384...`, [UI/Web replay (short temp path)](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64) |
 
 On each host the replay covered Workspace Trust, missing and mismatched SDK
 diagnosis, Build/Test/Run/Doctor for UI and Web applications, the compilation
@@ -71,7 +72,9 @@ installed editor replay; CI archive bytes differ from the published VSIX.
   for 0.5.0. Earlier source or protocol checks do not extend the release matrix.
 - On Windows the Full SDK Web application fails to load, without naming the
   cause, when its temporary directory is too long for an AF_UNIX socket path.
-  The fix belongs to CRT and CRT-CLI ([requirements](TODO.md#vf06--full-sdk-060-editor-replay)).
+  CRT owns the [transport](https://github.com/webos21/crt/blob/main/TODO.md#consumer-driven-crtpal-extensions)
+  and [Web diagnostics](https://github.com/webos21/crt/blob/main/TODO.md#upper-runtime-extensions);
+  CRT-CLI owns [passing `TEMP`/`TMP`](https://github.com/webos21/crt-cli/blob/main/TODO.md#d5---application-workflow).
   Long temporary directories were not exercised on macOS.
 - The Linux CRT-CLI 0.7.0 replay observed that Build does not say how to
   recover when `.crt/local.json` remains and `crt.lock` is `unresolved`.
@@ -85,6 +88,7 @@ installed editor replay; CI archive bytes differ from the published VSIX.
   SDK acquisition inside the editor are not covered by the release replays.
 - No Marketplace or Open VSX listing. Publisher signatures are verified
   separately from VS Code; the editor does not validate them.
-- The 0.5.0 release queue and the VF06 Full SDK replay are complete. The icon, extension metadata and CHANGELOG
-  (V4-03) belong to the next candidate. Broader project UX and debugging stay
+- The 0.5.0 release queue and the VF06 Full SDK replay are complete. The icon,
+  extension metadata and CHANGELOG (V4-03) belong to the next candidate.
+  Broader project UX and debugging stay
   [planned](TODO.md#planned).
