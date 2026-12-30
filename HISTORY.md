@@ -11,6 +11,64 @@ This file keeps the current month's detailed entries.
 
 ## 2026-12-31
 
+### Replay the installed VSIX 0.5.0 with public CLI 0.7.0 and Full SDK on macOS arm64
+
+The signed public VSIX 0.5.0
+(`5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`) was
+installed into an isolated VS Code 1.151.1 arm64 profile on macOS 27.2.1
+(26B131) with Xcode 27.3 (27C47), Apple clangd 21.0.0 and clangd extension
+0.6.0. Extension source revision `4dd80ac` was checked out; the replay used the
+published archive, not a rebuild. `crt.cliPath` pointed to the public
+[CLI 0.7.0](https://github.com/webos21/crt-cli/releases/tag/v0.7.0%2Bmacos.arm64)
+executable (`b726c19dce5306520b4ceeb7993b609a519cdc0f215cf84cfaa5b206ec5f90e0`,
+archive `1e0b5a68aa02c51ea191c1b372a0c45f90918597b62eb01443ed3eadd253f687`).
+The inputs were retained local copies whose digests match the public release
+assets; nothing was downloaded. The VSIX, CLI archive and Full SDK serial 2
+publisher signatures verified. The Full SDK (content `11157cc67de5...`) and
+Dev SDK 0.6.0 (`0a60afc9e65b...`) were installed with `sdk install`, not
+`sdk acquire`. The Dev SDK install checked the manifest digest only, because no
+local signature copy was available. Both SDKs verified again afterwards.
+
+All 104 recorded checks passed.
+
+- Trust and consent: in Restricted Mode the seven CRT commands started no task
+  or CLI process and changed nothing. Canceling the Build approval started no
+  process.
+- Diagnosis: an unknown SDK identity and a Dev SDK selected for a Full project
+  each failed Build with the lock unresolved, and export wrote no database.
+  With the locked Full SDK removed, Project Info reported `incompatible` and
+  Build failed with an unchanged lock. Build passed after restoring it.
+  Failure messages were read by running the same CLI command directly.
+- UI and Web: cold Build, Doctor, Test and a warm Build that reused every
+  action passed. The UI test presented 24 frames with pixel and scripted input
+  checks; the Web test passed HTML load, pixel and JavaScript checks. Export
+  after adding a source added one database entry (explicit command), only the
+  Full SDK appeared in the arguments, and clangd resolved SDK headers there
+  with no error on `main`.
+- Cancellation: for both apps, integrated-terminal Ctrl-C, CRT Run task terminal
+  Ctrl-C and Stop Task passed twice each with a visible window. The Web tree
+  included `crtweb_host`, `WebProcess` and `NetworkProcess`. Ctrl-C returned
+  130; Stop Task gave no numeric exit code. No owned process survived, an
+  unrelated process stayed alive, the lock was unchanged and the next Run
+  exited 0. Ctrl-C was injected through the workbench debugging protocol.
+- Dev control: Build, Doctor, Test, Run and warm Build passed, the database used
+  only the Dev SDK, and clangd resolved `<stdio.h>` in it.
+
+Fixtures wrap the SDK `ui-basic` and `web-browser` examples. A marker file makes
+Run use their scripted mode, so the recovery Run exits by itself. Exiting after
+a user closes the window was not exercised. The Web application ran with the
+host's 49-character `TMPDIR` passed to VS Code and a 105-character SDK
+directory. Long temporary directories, the Windows limit recorded below, were
+not exercised here. A first attempt stopped when the harness listed tasks in
+Restricted Mode and VS Code raised its own trust prompt; the replay was rerun
+with that probe removed.
+
+Receipts and the harness are under `out/vf06-public-cli-070-macos-arm64/`
+(local, not committed; checks SHA-256
+`5c311a21f68e07281e7089737fa14f58f8259e5efd750d598496864cdc496e25`). This covers
+macOS arm64. With the Linux x64 and Windows x64 entries below, the three hosts
+verified for 0.5.0 have passed VF06.
+
 ### Replay the installed VSIX 0.5.0 with public CLI 0.7.0 and Full SDK on Windows x64
 
 Extension source was not involved: the signed public VSIX 0.5.0

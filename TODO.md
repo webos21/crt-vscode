@@ -62,7 +62,12 @@ passed VF06-01 and VF06-02. The other hosts are VF06-03.
 
 [Public CLI 0.7.0 replay on Windows x64](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64)
 passed the same scope, with the Web application run under a short
-`USERPROFILE`. VF06-03 stays open for the remaining hosts.
+`USERPROFILE`.
+
+[Public CLI 0.7.0 replay on macOS arm64](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-macos-arm64)
+passed the same scope. VF06-03 is complete for the three hosts verified for
+0.5.0; no editor code change or new VSIX was needed. Linux/aarch64 and
+Windows/arm64 are not advertised.
 
 Requirements for CRT/CLI: on Windows the Full SDK Web application fails to load
 without naming the cause when its temporary directory is too long for an
@@ -81,7 +86,7 @@ work around this.
 - [x] **VF06-02** Replay integrated-terminal Ctrl-C and Stop Task for Full UI/Web
   Run. Verify the CLI, app, children and Web workers are gone, the next Run
   succeeds, and a separate Dev project keeps its lock, diagnostics and tasks.
-- [ ] **VF06-03** Repeat the installed workflow on each native editor host to
+- [x] **VF06-03** Repeat the installed workflow on each native editor host to
   be advertised. Record the exact VSIX, editor, clangd, CLI and SDK identities
   with the results. If editor code changes are required, qualify and publish a
   new VSIX with release metadata, CI package checks and installed public replay
