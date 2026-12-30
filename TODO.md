@@ -57,14 +57,17 @@ SDK and Full-capable CLI after P2-04.
 passed normal UI and Web launch and Run cancellation with the source-built
 CLI and the signed Full SDK serial 2.
 
-- [ ] **VF06-01** Install VSIX 0.5.0 in a fresh profile with the reviewed CLI
+[Public CLI 0.7.0 replay on Linux x64](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-linux-x64)
+passed VF06-01 and VF06-02. The other hosts are VF06-03.
+
+- [x] **VF06-01** Install VSIX 0.5.0 in a fresh profile with the reviewed CLI
   candidate and immutable Full SDK. Through Editor API 1, verify the
   installed/selected Dev vs Full state and missing or incompatible SDK diagnosis.
   Verify compilation database refresh after a Full project lock change, clangd
   using the selected SDK, and Build/Test/Run and UI/Web startup. Require
   Workspace Trust and explicit user action before acquisition. This is the
   Full scope of V2-01, V2-03 and V2-04.
-- [ ] **VF06-02** Replay integrated-terminal Ctrl-C and Stop Task for Full UI/Web
+- [x] **VF06-02** Replay integrated-terminal Ctrl-C and Stop Task for Full UI/Web
   Run. Verify the CLI, app, children and Web workers are gone, the next Run
   succeeds, and a separate Dev project keeps its lock, diagnostics and tasks.
 - [ ] **VF06-03** Repeat the installed workflow on each native editor host to

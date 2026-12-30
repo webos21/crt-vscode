@@ -9,6 +9,43 @@ This file keeps the current month's detailed entries.
 [November](docs/history/HISTORY-2026-11.md) is summarized in the
 [monthly archive](docs/history/README.md), with original Git records.
 
+## 2026-12-31
+
+### Replay the installed VSIX 0.5.0 with public CLI 0.7.0 and Full SDK on Linux x64
+
+The signed public VSIX 0.5.0
+(`5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`) ran in a
+private VS Code 1.151.1 x64 profile on Ubuntu 26.04.1 Wayland with clangd
+21.1.8. It used the signature-verified public
+[CLI 0.7.0](https://github.com/webos21/crt-cli/releases/tag/v0.7.0%2Blinux.x64)
+archive (`1eca8a5859b4f0839a27618d8ede07bb40db41fbeaa3e9bebeb0d27afeae736f`,
+executable `ec777a947fc9220ed83c0122eb3e05e7a6f48d277874abaa802aa4185e4ffc9d`).
+The CLI acquired the signed public Full SDK 0.6.0 serial 2 (content
+`5e6b230d7347...`) into an empty store, beside Dev SDK 0.6.0
+(`7c6ee50d6d2e...`). Both SDKs verified again after the replay.
+
+- Diagnosis: an unknown SDK identity and a Dev SDK selected for a Full
+  project each failed Build with a specific message and left the lock
+  unresolved; export produced no database. Removing the locked Full SDK from
+  the store gave Project Info state `incompatible`, a failing Build and an
+  unchanged lock. Build passed again after restoring it.
+- Compilation database: export after the first lock binding and again after a
+  source was added both used the Full SDK (4, then 5 entries). Export is an
+  explicit command; nothing refreshes it automatically.
+- UI and Web: Workspace Trust, Doctor, Build, Test and Run passed. Ctrl-C
+  returned 130 and Stop Task ended each app; app, child and Web worker
+  processes exited and the next Run succeeded with the same lock. Warm Build
+  passed and clangd loaded the database with the installed SDK.
+- Dev control: Doctor, Build, Test, Run and warm Build passed with its own
+  lock unchanged, and clangd used the Dev SDK.
+
+Observed CLI limit: with `.crt/local.json` present and `crt.lock` returned to
+`unresolved`, Build reports only `unsupported/unresolved project lock`. The
+message does not say how to recover.
+
+Receipts and the harness are under `out/vf06-public-cli-070-linux-x64/`. This
+covers Linux x64. The other native hosts remain under VF06-03.
+
 ## 2026-12-29
 
 ### Replay Full SDK 0.6.0 serial 2 with the installed VSIX on Linux x64
