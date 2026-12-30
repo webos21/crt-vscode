@@ -1,7 +1,7 @@
 # Project Status
 
-Reviewed on **2026-12-14** at extension `8ccdf36`, with CRT-CLI `addba79`
-and CRT `638eacb7` as reference checkouts. This snapshot summarizes recorded
+Reviewed on **2026-12-31** at extension `499cc55`, with CRT-CLI `9bac4ad`
+and CRT `526acbf4` as reference checkouts. This snapshot summarizes recorded
 evidence for the published VSIX and its verified CLI and SDK combinations.
 [Work queue](TODO.md) · [Completed work](HISTORY.md).
 
@@ -17,7 +17,26 @@ empty profile. The downloaded archive is the verified candidate, not a
 repackaging of it.
 [Publication record](HISTORY.md#publish-the-050-vsix-r05-06).
 
-## Verified Editor Hosts
+## Verified Editor Hosts: Full SDK
+
+The signed VSIX 0.5.0 was installed with public CRT-CLI 0.7.0 and the signed
+Full SDK 0.6.0 serial 2, next to a Dev SDK 0.6.0 control project. No extension
+change or new VSIX was needed (VF06).
+
+| Editor host | VS Code | clangd | Full SDK content and evidence |
+| --- | --- | --- | --- |
+| Linux/x86_64 (Wayland) | 1.151.1 | 21.1.8 | `5e6b230d7347...`, [UI/Web replay](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-linux-x64) |
+| macOS/arm64 | 1.151.1 | Apple 21.0.0 | `11157cc67de5...`, [104/104 checks](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-macos-arm64) |
+| Windows/x64 | 1.151.1 | 22.1.8 | `fac090110384...`, [UI/Web replay](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64) |
+
+On each host the replay covered Workspace Trust, missing and mismatched SDK
+diagnosis, Build/Test/Run/Doctor for UI and Web applications, the compilation
+database, clangd against the selected SDK, and application Run cancellation
+with Ctrl-C and Stop Task. The Dev control kept its own selection and lock.
+Each record states its own inputs, check scope and harness. Receipts are local
+to the replay hosts and are not committed.
+
+## Verified Editor Hosts: Dev SDK
 
 The same signed VSIX 0.5.0 was installed with public CRT-CLI 0.6.0 and signed
 Dev SDK 0.6.0 (`dev` at `02-cxx`, Editor API 1).
@@ -50,6 +69,15 @@ installed editor replay; CI archive bytes differ from the published VSIX.
 
 - Linux/aarch64 and Windows/arm64 are not qualified installed-VSIX hosts
   for 0.5.0. Earlier source or protocol checks do not extend the release matrix.
+- On Windows the Full SDK Web application fails to load, without naming the
+  cause, when its temporary directory is too long for an AF_UNIX socket path.
+  The fix belongs to CRT and CRT-CLI ([requirements](TODO.md#vf06--full-sdk-060-editor-replay)).
+  Long temporary directories were not exercised on macOS.
+- The Linux CRT-CLI 0.7.0 replay observed that Build does not say how to
+  recover when `.crt/local.json` remains and `crt.lock` is `unresolved`.
+- The compilation database is refreshed by an explicit export command, not
+  automatically.
+- On macOS, closing the application window by hand was not exercised.
 - Cancellation coverage is for application Run. Build, Test and port jobs, and
   physical keyboard input and shortcut mapping on Windows, are outside those
   editor cancellation replays.
@@ -57,6 +85,6 @@ installed editor replay; CI archive bytes differ from the published VSIX.
   SDK acquisition inside the editor are not covered by the release replays.
 - No Marketplace or Open VSX listing. Publisher signatures are verified
   separately from VS Code; the editor does not validate them.
-- The 0.5.0 queue is closed. The icon, extension metadata and CHANGELOG
+- The 0.5.0 release queue and the VF06 Full SDK replay are complete. The icon, extension metadata and CHANGELOG
   (V4-03) belong to the next candidate. Broader project UX and debugging stay
   [planned](TODO.md#planned).
