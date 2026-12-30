@@ -11,6 +11,60 @@ This file keeps the current month's detailed entries.
 
 ## 2026-12-31
 
+### Replay the installed VSIX 0.5.0 with public CLI 0.7.0 and Full SDK on Windows x64
+
+Extension source was not involved: the signed public VSIX 0.5.0
+(`5eeaeab448fd305e1d4279a392726635dd4bafaac14055c6737017e91c971fea`) was
+installed into isolated VS Code 1.151.1 x64 profiles on Windows 11 (build
+26100) with LLVM and clangd 22.1.8 and clangd extension 0.6.0. The CLI is the
+signature-verified public
+[CLI 0.7.0](https://github.com/webos21/crt-cli/releases/tag/v0.7.0%2Bwindows.x64)
+archive (`04672dceba2840a089787b0f9040017cb12a84e0a201e84665b4dd99191fa404`,
+executable `fdfb3d58652e803027477961fde58b56c9ee3bf270855ae31d4f176f75387aac`).
+The signed public Full SDK 0.6.0 serial 2 (content `fac090110384...`) and Dev
+SDK 0.6.0 (`0f6e1a9c8fc4...`) were installed with `sdk install` from
+downloaded archives with publisher signature verification; this replay did
+not use `sdk acquire`. Both SDKs verified again afterwards. A helper extension
+issued the CRT commands; the Workspace Trust and Build approval buttons were
+clicked in the workbench.
+
+- Trust and consent: in Restricted Mode all seven CRT commands launched no
+  task and changed nothing. Canceling the Build approval started no process.
+- Diagnosis: an unknown SDK identity and a Dev SDK selected for a Full
+  project each failed Build with a specific message and left the lock
+  unresolved; export produced no database. With the locked Full SDK removed
+  from the store, Project Info reported `incompatible` and Build failed with
+  an unchanged lock. Build passed after restoring it.
+- UI: Build, Doctor, Test (24 presented frames, pixel and scripted input
+  checks) and a warm Build passed. Run opened the application window and
+  exited 0 when it was closed. Export after adding a source refreshed the
+  database from two to three entries (explicit command, not automatic), and
+  clangd resolved headers in the Full SDK.
+- Web: Build, Doctor, Test, a warm Build and Run passed with a visible window
+  and `crtweb_host`, `WebProcess` and `NetworkProcess`; clangd used the Full
+  SDK. These Web results use a short SDK store path (see the limit below).
+- Cancellation: for both apps, integrated-terminal Ctrl-C, CRT Run task
+  terminal Ctrl-C and Stop Task passed twice each. Ctrl-C returned 130; Stop
+  Task gave Windows exit 1 and no editor exit code. No owned process survived,
+  an unrelated process stayed alive, the lock was unchanged and the next Run
+  exited 0. Ctrl-C was sent with VS Code's terminal sequence command, not a
+  physical key.
+- Dev control: Build, Doctor, Test and Run passed, the database used only the
+  Dev SDK, and clangd resolved `<stdio.h>` in it.
+
+Observed SDK limit: from a 106-character SDK directory, the Web application
+built and Doctor passed, but its Test failed with
+`load=FAIL pixels=FAIL script=FAIL` and no cause. An ASCII path of the same
+length failed too. A 51-character SDK directory passed, with or without Korean
+characters, and a long project path did not matter. A considerably longer SDK
+directory failed during `sdk install` because a file name was too long. The UI
+application passed from the 106-character directory. The exact threshold was
+not measured; the default store under a user profile is much shorter.
+
+Receipts and the harness are under `out/vf06-public-cli-070-windows-x64/`
+(local, not committed); the short-path stores are under `C:\crt-replay\vf06a`.
+This covers Windows x64. Other native hosts remain under VF06-03.
+
 ### Replay the installed VSIX 0.5.0 with public CLI 0.7.0 and Full SDK on Linux x64
 
 The signed public VSIX 0.5.0
