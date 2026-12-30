@@ -60,6 +60,15 @@ CLI and the signed Full SDK serial 2.
 [Public CLI 0.7.0 replay on Linux x64](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-linux-x64)
 passed VF06-01 and VF06-02. The other hosts are VF06-03.
 
+[Public CLI 0.7.0 replay on Windows x64](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64)
+passed the same scope, with the Web application run from a short SDK store
+path. VF06-03 stays open for the remaining hosts.
+
+Requirement for CRT/CLI: on Windows the Full SDK Web application fails to load
+from a long SDK directory (106 characters failed, 51 passed) without naming
+the cause. The limit needs a fix or a clear diagnosis there; the extension
+does not work around it.
+
 - [x] **VF06-01** Install VSIX 0.5.0 in a fresh profile with the reviewed CLI
   candidate and immutable Full SDK. Through Editor API 1, verify the
   installed/selected Dev vs Full state and missing or incompatible SDK diagnosis.
