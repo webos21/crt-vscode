@@ -42,7 +42,7 @@ clicked in the workbench.
   clangd resolved headers in the Full SDK.
 - Web: Build, Doctor, Test, a warm Build and Run passed with a visible window
   and `crtweb_host`, `WebProcess` and `NetworkProcess`; clangd used the Full
-  SDK. These Web results use a short SDK store path (see the limit below).
+  SDK. These Web results use a short `USERPROFILE` (see the limit below).
 - Cancellation: for both apps, integrated-terminal Ctrl-C, CRT Run task
   terminal Ctrl-C and Stop Task passed twice each. Ctrl-C returned 130; Stop
   Task gave Windows exit 1 and no editor exit code. No owned process survived,
@@ -52,14 +52,20 @@ clicked in the workbench.
 - Dev control: Build, Doctor, Test and Run passed, the database used only the
   Dev SDK, and clangd resolved `<stdio.h>` in it.
 
-Observed SDK limit: from a 106-character SDK directory, the Web application
-built and Doctor passed, but its Test failed with
-`load=FAIL pixels=FAIL script=FAIL` and no cause. An ASCII path of the same
-length failed too. A 51-character SDK directory passed, with or without Korean
-characters, and a long project path did not matter. A considerably longer SDK
-directory failed during `sdk install` because a file name was too long. The UI
-application passed from the 106-character directory. The exact threshold was
-not measured; the default store under a user profile is much shorter.
+Observed limit (corrected 2026-12-31): the first record blamed the length of
+the SDK directory. That was wrong: the harness set `USERPROFILE` to the SDK
+store, so both paths grew together. With a short `USERPROFILE`, `crt-cli test`
+passed from the 106-character SDK directory. The limit is the Windows temporary
+directory. CLI 0.7.0 does not pass `TEMP`/`TMP` to the application, so
+`GetTempPath` falls back to `USERPROFILE`, and the CRT `socketpair()` cannot
+create its socket there once the path exceeds the 108-byte AF_UNIX limit. A
+probe succeeded with a 64-character temporary directory and failed with 76 and
+100 characters. The Web Test then reports `load=FAIL pixels=FAIL script=FAIL`
+with no cause. Adding `TEMP`/`TMP` to a direct run made it pass under a long
+`USERPROFILE`. Separately, `crtweb/webview.h` returns failure when `TMPDIR` is
+93 characters or longer. An ordinary user profile is much shorter than either
+limit. A considerably longer SDK directory did fail during `sdk install`
+because a file name was too long.
 
 Receipts and the harness are under `out/vf06-public-cli-070-windows-x64/`
 (local, not committed); the short-path stores are under `C:\crt-replay\vf06a`.
