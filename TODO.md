@@ -34,13 +34,13 @@ under an active tranche only to make its execution order legible.
 
 [Completed Linux V1 editor workflow](https://github.com/webos21/crt-vscode/blob/fd9eb308f70f6ef9a01857e0dc3a37279b7194ff/HISTORY.md#L282-L294).
 
-[Completed VSIX 0.5.0 release](HISTORY.md#publish-the-050-vsix-r05-06) ·
-[Native replay and hosted gate](HISTORY.md#close-v4-02).
+[Completed VSIX 0.5.0 release](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L370-L384) ·
+[Native replay and hosted gate](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L390-L402).
 
 [Completed installed VSIX 0.5.0 replay with CLI and Dev SDK 0.6.0](STATUS.md#verified-editor-hosts-dev-sdk) ·
-[Linux/x86_64](HISTORY.md#replay-the-public-vsix-050-with-cli-and-dev-sdk-060-on-linux-x64) ·
-[macOS/arm64](HISTORY.md#replay-installed-vsix-run-cancellation-on-macos-arm64) ·
-[Windows/x64](HISTORY.md#replay-the-installed-vsix-050-with-cli-and-dev-sdk-060-on-windows-x64).
+[Linux/x86_64](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L308-L352) ·
+[macOS/arm64](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L273-L305) ·
+[Windows/x64](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L235-L272).
 
 [Completed Full SDK 0.6.0 editor replay (VF06-01 through VF06-03)](STATUS.md#verified-editor-hosts-full-sdk).
 
@@ -105,12 +105,13 @@ Use the existing Node protocol tests as a baseline for a future reusable
 editor acceptance harness. The release VSIX replay in V4-02 records native
 evidence separately.
 
-Replay the [Windows Web launch limitation](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64)
-when the [CRT transport](https://github.com/webos21/crt/blob/main/TODO.md#consumer-driven-crtpal-extensions)
-or [CLI environment](https://github.com/webos21/crt-cli/blob/main/TODO.md#d5---application-workflow)
-changes reach a new published combination. The extension does not replace
-either policy. Require a native installed replay before advertising another
-editor host.
+Repeat the installed Windows Web launch and cancellation checks when a
+signed SDK and CLI containing the merged fixes are available
+([CRT TMP-03](https://github.com/webos21/crt/blob/main/TODO.md#windows-long-temp-public-replay)).
+Keep the [short-path VF06 control](docs/history/HISTORY-2026-12.md#full-sdk-editor-replay)
+and include a long temporary directory. The extension does not replace
+transport or environment policy. Require a native installed replay before
+advertising another editor host.
 
 - [ ] **TEST-01** Add a focused test framework (e.g. `@vscode/test-electron`) and CLI mock for
   envelope/version/exit failures and untrusted-workspace behavior; keep real

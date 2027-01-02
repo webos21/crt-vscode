@@ -34,6 +34,7 @@ replay used a short temporary path. Linux/aarch64 and Windows/arm64 are
 not qualified editor hosts for this release.
 [Full replay](STATUS.md#verified-editor-hosts-full-sdk) ·
 [Earlier CLI/Dev SDK 0.6.0 replay](STATUS.md#verified-editor-hosts-dev-sdk).
+The later Windows SDK/CLI fixes are not in this tested public combination.
 [Status](STATUS.md) · [Work queue](TODO.md) · [History](HISTORY.md) ·
 [Monthly archive](docs/history/README.md).
 
@@ -109,6 +110,7 @@ workspace.
 | --- | --- |
 | [crt](https://github.com/webos21/crt) | Runtime and SDK production |
 | [crt-cli](https://github.com/webos21/crt-cli) | SDK, build and port engine and public command contracts |
+| [crt-examples](https://github.com/webos21/crt-examples) | Standalone Dev/Full projects and Showcase to open in the editor |
 | [crt-studio](https://github.com/webos21/crt-studio) | Long-term standalone CRT-native IDE |
 
 License: Apache-2.0 ([LICENSE](LICENSE)).

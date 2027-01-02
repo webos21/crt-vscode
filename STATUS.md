@@ -3,6 +3,8 @@
 Reviewed on **2026-12-31** at extension `9620198`, with CRT-CLI `9bac4ad`
 and CRT `526acbf4` as reference checkouts. This snapshot summarizes recorded
 evidence for the published VSIX and its verified CLI and SDK combinations.
+The Windows producer/CLI follow-ups were reviewed on **2027-01-02** at
+CRT `317d49bc` and CRT-CLI `1faadd9`; no new installed replay was run.
 [Work queue](TODO.md) · [Completed work](HISTORY.md).
 
 ## Released: CRT for VS Code 0.5.0
@@ -15,7 +17,7 @@ The downloaded VSIX and `SHA256SUMS` matched the staged files, their detached
 publisher signatures verified, and VS Code installed the exact file into an
 empty profile. The downloaded archive is the verified candidate, not a
 repackaging of it.
-[Publication record](HISTORY.md#publish-the-050-vsix-r05-06).
+[Publication record](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L370-L384).
 
 ## Verified Editor Hosts: Full SDK
 
@@ -26,9 +28,9 @@ extension change or new VSIX was needed.
 
 | Editor host | VS Code | clangd | Full SDK content and evidence |
 | --- | --- | --- | --- |
-| Linux/x86_64 (Wayland) | 1.151.1 | 21.1.8 | `5e6b230d7347...`, [UI/Web replay](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-linux-x64) |
-| macOS/arm64 | 1.151.1 | Apple 21.0.0 | `11157cc67de5...`, [104/104 checks](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-macos-arm64) |
-| Windows/x64 | 1.151.1 | 22.1.8 | `fac090110384...`, [UI/Web replay (short temp path)](HISTORY.md#replay-the-installed-vsix-050-with-public-cli-070-and-full-sdk-on-windows-x64) |
+| Linux/x86_64 (Wayland) | 1.151.1 | 21.1.8 | `5e6b230d7347...`, [UI/Web replay](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L132-L166) |
+| macOS/arm64 | 1.151.1 | Apple 21.0.0 | `11157cc67de5...`, [104/104 checks](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L14-L71) |
+| Windows/x64 | 1.151.1 | 22.1.8 | `fac090110384...`, [UI/Web replay (short temp path)](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L72-L131) |
 
 On each host the replay covered Workspace Trust, missing and mismatched SDK
 diagnosis, Build/Test/Run/Doctor for UI and Web applications, the compilation
@@ -44,9 +46,9 @@ Dev SDK 0.6.0 (`dev` at `02-cxx`, Editor API 1).
 
 | Editor host | VS Code | clangd | Dev SDK and workflow evidence |
 | --- | --- | --- | --- |
-| Linux/x86_64 | 1.150.0 | 21.1.8 | `v0.6.0+linux.x64`, [40/40 checks and Run cancellation](HISTORY.md#replay-the-public-vsix-050-with-cli-and-dev-sdk-060-on-linux-x64) |
-| macOS/arm64 | 1.150.0 | Apple 21.0.0 | `v0.6.0+macos.arm64`, [43/43 checks](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#macos-arm64-installed-vsix-050-with-cli-060-2026-12-13) and [Run cancellation](HISTORY.md#replay-installed-vsix-run-cancellation-on-macos-arm64) |
-| Windows/x64 | 1.149.0 and 1.150.0 | 22.1.8 | `v0.6.0+windows.x64.2`, [C/C++ workflows and Run cancellation](HISTORY.md#replay-the-installed-vsix-050-with-cli-and-dev-sdk-060-on-windows-x64) |
+| Linux/x86_64 | 1.150.0 | 21.1.8 | `v0.6.0+linux.x64`, [40/40 checks and Run cancellation](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L308-L352) |
+| macOS/arm64 | 1.150.0 | Apple 21.0.0 | `v0.6.0+macos.arm64`, [43/43 checks](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#macos-arm64-installed-vsix-050-with-cli-060-2026-12-13) and [Run cancellation](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L273-L305) |
+| Windows/x64 | 1.149.0 and 1.150.0 | 22.1.8 | `v0.6.0+windows.x64.2`, [C/C++ workflows and Run cancellation](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L235-L272) |
 
 The installed replays cover the explicit CLI path, Workspace Trust, build
 approval, explicit SDK installation, Build/Test/Run/Doctor, the compilation
@@ -64,18 +66,18 @@ retains its original scope.
 The required hosted CI gate passes typecheck, three protocol tests and VSIX
 packaging on Linux, macOS and Windows. Those are packaging checks, not another
 installed editor replay; CI archive bytes differ from the published VSIX.
-[CI and native verification](HISTORY.md#close-v4-02).
+[CI and native verification](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L390-L402).
 
 ## Limits and Follow-up
 
 - Linux/aarch64 and Windows/arm64 are not qualified installed-VSIX hosts
   for 0.5.0. Earlier source or protocol checks do not extend the release matrix.
-- On Windows the Full SDK Web application fails to load, without naming the
-  cause, when its temporary directory is too long for an AF_UNIX socket path.
-  CRT owns the [transport](https://github.com/webos21/crt/blob/main/TODO.md#consumer-driven-crtpal-extensions)
-  and [Web diagnostics](https://github.com/webos21/crt/blob/main/TODO.md#upper-runtime-extensions);
-  CRT-CLI owns [passing `TEMP`/`TMP`](https://github.com/webos21/crt-cli/blob/main/TODO.md#d5---application-workflow).
-  Long temporary directories were not exercised on macOS.
+- The published Windows Full SDK and CLI combination only passed VF06 with
+  a short temporary path. CRT's transport/diagnostics and CLI's
+  `TEMP`/`TMP` forwarding have since been fixed on `main`. Those changes
+  need a [new signed combination and replay](https://github.com/webos21/crt/blob/main/TODO.md#windows-long-temp-public-replay);
+  they do not extend VF06 or require an extension workaround. Long temporary
+  directories were not exercised on macOS.
 - The Linux CRT-CLI 0.7.0 replay observed that Build does not say how to
   recover when `.crt/local.json` remains and `crt.lock` is `unresolved`.
 - The compilation database is refreshed by an explicit export command, not

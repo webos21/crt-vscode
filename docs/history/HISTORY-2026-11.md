@@ -61,6 +61,6 @@ and [CLI-side command acceptance](https://github.com/webos21/crt-cli/blob/main/d
   are distinct December evidence. Do not infer Marketplace, debugging,
   alternative editor, or first-build SDK download acceptance from V1.
 
-See the [December release closeout](../../HISTORY.md#publish-the-050-vsix-r05-06)
+See the [December release closeout](https://github.com/webos21/crt-vscode/blob/1c5ddaa163d90dff8388cce0d04e255e070b5929/HISTORY.md#L370-L384)
 and [installed host evidence](https://github.com/webos21/crt-cli/blob/main/docs/compatibility.md#vsix-050-identity-and-the-verified-editor-hosts-2026-12-02)
 for the published artifact.
